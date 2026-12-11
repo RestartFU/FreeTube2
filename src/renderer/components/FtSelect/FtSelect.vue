@@ -22,32 +22,36 @@
         :tooltip="tooltip"
       />
     </div>
-    <select
-      :id="id"
-      :aria-describedby="describeById"
-      class="select-text"
-      :class="{ disabled }"
-      :value="value"
-      :name="id"
-      :disabled="disabled"
-      @change="change"
-    >
-      <option
-        v-for="(name, index) in selectNames"
-        :key="selectValues[index]"
-        :dir="isLocaleSelector ? 'auto' : null"
-        :value="selectValues[index]"
-        :lang="isLocaleSelector && selectValues[index] !== 'system' ? selectValues[index] : null"
+    <span class="select-field">
+      <select
+        :id="id"
+        :aria-describedby="describeById"
+        class="select-text"
+        :class="{ disabled }"
+        :value="value"
+        :name="id"
+        :disabled="disabled"
+        @change="change"
       >
-        {{ name }}
-      </option>
-    </select>
-    <FontAwesomeIcon
-      :icon="['fas', 'sort-down']"
-      class="select-down-icon"
-    />
-    <span class="select-highlight" />
-    <span class="select-bar" />
+        <option
+          v-for="(name, index) in selectNames"
+          :key="selectValues[index]"
+          :dir="isLocaleSelector ? 'auto' : null"
+          :value="selectValues[index]"
+          :lang="isLocaleSelector && selectValues[index] !== 'system' ? selectValues[index] : null"
+        >
+          {{ name }}
+        </option>
+      </select>
+      <svg
+        class="select-down-icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </span>
   </div>
 </template>
 

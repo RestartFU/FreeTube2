@@ -1,21 +1,42 @@
 .about {
-  background-color: var(--card-bg-color);
-  margin-block-start: 0;
-  padding: 10px;
   position: relative;
   z-index: 1;
+  max-inline-size: 852px;
+  margin-block-start: 0;
+  padding-block: 8px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.about h2 {
+  margin-block: 24px 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.about h2:first-child {
+  margin-block-start: 16px;
 }
 
 .aboutInfo {
-  font-size: 17px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.aboutInfo :deep(a) {
+  color: var(--yt-link-color);
+  text-decoration: none;
+}
+
+.aboutInfo :deep(a:hover) {
+  text-decoration: underline;
 }
 
 .aboutTags {
   display: flex;
   flex-flow: row wrap;
-  gap: 5px 15px;
-  justify-content: center;
+  gap: 8px;
   margin: 0;
   padding: 0;
 }
@@ -26,11 +47,26 @@
 }
 
 .aboutTagLink {
-  background-color: var(--secondary-card-bg-color);
+  display: inline-flex;
+  align-items: center;
+  block-size: 32px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background-color: var(--chip-bg);
   color: var(--primary-text-color);
-  border-radius: 7px;
-  padding: 7px;
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.aboutTagLink:any-link:hover {
+  background-color: var(--chip-hover-bg);
+}
+
+.aboutTagLink:any-link:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .aboutLinks {
@@ -42,34 +78,47 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-block: 14px;
+  margin-block: 12px;
 }
 
 .aboutLinkIcon {
-  flex: 0 0 32px;
-  block-size: 32px;
+  flex: 0 0 24px;
+  block-size: 24px;
   object-fit: contain;
 }
 
 .aboutLinkText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   min-inline-size: 0;
 }
 
 .aboutLinkTitle {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .aboutLinkDestination {
+  color: var(--yt-link-color);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
+.aboutLinkDestination:hover {
+  text-decoration: underline;
+}
+
 .aboutDetails {
+  border-spacing: 0;
   text-align: start;
 }
 
+.aboutDetails th,
+.aboutDetails td {
+  padding-block: 6px;
+}
+
 .aboutDetails th {
-  padding-inline-end: 10px;
+  padding-inline-end: 24px;
+  color: var(--secondary-text-color);
+  font-weight: 400;
 }

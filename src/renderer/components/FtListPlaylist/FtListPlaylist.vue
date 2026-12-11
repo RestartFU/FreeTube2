@@ -26,13 +26,11 @@
       <div
         class="videoCountContainer"
       >
-        <div class="background" />
-        <div class="inner">
-          <div>{{ videoCount }}</div>
-          <div>
-            <FontAwesomeIcon :icon="['fas', playlistTypeIcon]" />
-          </div>
-        </div>
+        <FontAwesomeIcon
+          class="videoCountIcon"
+          :icon="['fas', playlistTypeIcon]"
+        />
+        {{ videoCountText }}
       </div>
     </div>
     <div class="info">
@@ -100,7 +98,7 @@ import FtIconButton from '../FtIconButton/FtIconButton.vue'
 
 import store from '../../store/index'
 
-import { showToast } from '../../helpers/utils'
+import { formatNumber, showToast } from '../../helpers/utils'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 
 const props = defineProps({
@@ -180,6 +178,10 @@ if (isUserPlaylist.value) {
 } else {
   parseInvidiousData()
 }
+
+const videoCountText = typeof videoCount === 'number' && !isNaN(videoCount)
+  ? t('Global.Counts.Video Count', { count: formatNumber(videoCount) }, videoCount)
+  : videoCount
 
 function parseInvidiousData() {
   title = props.data.title

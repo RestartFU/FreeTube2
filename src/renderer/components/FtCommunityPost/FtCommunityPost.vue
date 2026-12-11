@@ -11,6 +11,7 @@
       >
         <router-link
           v-if="enableChannelLinks && authorId"
+          class="authorThumbnailLink"
           :to="`/channel/${authorId}`"
           tabindex="-1"
           aria-hidden="true"
@@ -28,28 +29,30 @@
           alt=""
         >
       </template>
-      <p
-        class="authorName"
-        dir="auto"
-      >
-        <router-link
-          v-if="authorId && enableChannelLinks"
-          :to="`/channel/${authorId}`"
-          class="authorNameLink"
+      <div class="authorLine">
+        <p
+          class="authorName"
+          dir="auto"
         >
-          {{ author }}
-        </router-link>
-        <template
-          v-else
+          <router-link
+            v-if="authorId && enableChannelLinks"
+            :to="`/channel/${authorId}`"
+            class="authorNameLink"
+          >
+            {{ author }}
+          </router-link>
+          <template
+            v-else
+          >
+            {{ author }}
+          </template>
+        </p>
+        <p
+          class="publishedText"
         >
-          {{ author }}
-        </template>
-      </p>
-      <p
-        class="publishedText"
-      >
-        {{ publishedText }}
-      </p>
+          {{ publishedText }}
+        </p>
+      </div>
     </div>
     <p
       v-safer-html="postText"

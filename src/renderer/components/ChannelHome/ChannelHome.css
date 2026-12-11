@@ -1,46 +1,94 @@
 .shelfContainer {
-  margin-block-start: 0.5em;
-  max-inline-size: 85vi;
+  padding-block: 24px;
+  border-block-end: 1px solid var(--divider-color);
+}
+
+.shelfContainer:first-child {
+  padding-block-start: 0;
+}
+
+.shelfContainer:last-child {
+  border-block-end: 0;
 }
 
 .shelfTitle {
-  font-size: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-end: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
   cursor: pointer;
+  list-style: none;
 
   /* Prevents overflow for long values */
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
 
-.shelfTitle::marker {
-  font-size: 20px;
-  color: var(--accent-color);
+.shelfTitle::before {
+  content: '';
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: -4px;
+  border-block-end: 2px solid var(--secondary-text-color);
+  border-inline-end: 2px solid var(--secondary-text-color);
+  transform: rotate(calc(45deg * var(--horizontal-directionality-coefficient, 1))) translateY(-2px);
+  transition: transform 0.15s ease-out;
+}
+
+details:not([open]) > .shelfTitle::before {
+  transform: rotate(calc(-45deg * var(--horizontal-directionality-coefficient, 1)));
+}
+
+.shelfTitle:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .shelfUnderline {
-  border-color: var(--primary-color);
+  display: none;
 }
 
 .playAllSpan {
-  font-size: 18px;
-  margin-inline-start: 10px;
+  display: inline-flex;
 }
 
 .playAllLink {
-  font-style: italic;
-  padding-block: 5px;
-  padding-inline: 7px;
-  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 36px;
+  padding-block: 0;
+  padding-inline: 16px;
+  border-radius: 18px;
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   text-decoration: none;
+  transition: background-color 0.15s ease-out;
 }
 
 .playAllLink:hover {
-  background-color: var(--bg-color);
+  background-color: var(--chip-hover-bg);
+}
+
+.playAllLink:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .shelfSubtitle {
-  font-style: italic;
-  color: var(--tertiary-text-color);
+  margin-block: -8px 16px;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  line-height: 20px;
 
   /* Prevents overflow for long values */
   max-inline-size: 100%;
