@@ -62,7 +62,7 @@ $grid-mode-grab-bar-padding: 1em;
     @include low-contrast-when-watched(var(--primary-text-color));
 
     .thumbnailImage {
-      opacity: 0.3;
+      opacity: 0.55;
       /* stylelint-disable-next-line value-no-invalid */
       transition: opacity $watched-transition-duration;
     }
@@ -76,6 +76,7 @@ $grid-mode-grab-bar-padding: 1em;
 
   .videoThumbnail {
     display: grid;
+    position: relative;
 
     .thumbnailLink,
     .videoWatched,
@@ -94,6 +95,12 @@ $grid-mode-grab-bar-padding: 1em;
     .thumbnailLink {
       display: flex;
       overflow: hidden;
+      border-radius: 12px;
+      background-color: var(--secondary-card-bg-color);
+
+      @include is-sidebar-item {
+        border-radius: 8px;
+      }
     }
 
     .thumbnailImage {
@@ -103,40 +110,46 @@ $grid-mode-grab-bar-padding: 1em;
 
       @include is-recommendation {
         block-size: auto;
-        inline-size: 163px;
+        inline-size: 168px;
       }
     }
 
     .videoWatched {
       place-self: flex-start start;
-      background-color: var(--bg-color);
-      color: var(--primary-text-color);
-      opacity: $thumbnail-overlay-opacity;
-      padding: 2px;
+      margin: 8px;
+      padding-block: 0;
+      padding-inline: 6px;
+      border-radius: 4px;
+      background-color: rgb(0 0 0 / 80%);
+      color: var(--overlay-text-color);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
       pointer-events: none;
     }
 
     .videoDuration {
       place-self: flex-end end;
-      background-color: var(--card-bg-color);
-      border-radius: 5px;
-      color: var(--primary-text-color);
-      font-size: 15px;
-      line-height: 1.2;
-      margin-block: 0 4px;
-      margin-inline: 0 4px;
-      opacity: $thumbnail-overlay-opacity;
-      padding-block: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: rgb(0 0 0 / 80%);
+      border-radius: 4px;
+      color: var(--overlay-text-color);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      margin: 8px;
+      padding-block: 0;
       padding-inline: 4px;
       pointer-events: none;
 
-      @include is-watch-playlist-item {
-        font-size: 12px;
+      @include is-sidebar-item {
+        margin: 4px;
       }
 
       &.live {
-        background-color: #f22;
-        color: #fff;
+        background-color: #c00;
       }
     }
 
@@ -166,10 +179,15 @@ $grid-mode-grab-bar-padding: 1em;
     }
 
     .watchedProgressBar {
-      place-self: flex-end stretch;
+      place-self: flex-end start;
       background-color: var(--primary-color);
-      block-size: 2px;
+      block-size: 4px;
+      border-end-start-radius: 12px;
       z-index: 2;
+
+      @include is-sidebar-item {
+        border-end-start-radius: 8px;
+      }
     }
 
     .videoCountContainer {
@@ -241,7 +259,9 @@ $grid-mode-grab-bar-padding: 1em;
     }
 
     .title {
-      font-size: 20px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
       grid-area: title;
       text-decoration: none;
       overflow-wrap: break-word;
@@ -250,14 +270,23 @@ $grid-mode-grab-bar-padding: 1em;
       @include low-contrast-when-watched(var(--primary-text-color));
 
       @include is-sidebar-item {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .h3Title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
       }
     }
 
     .infoLine {
-      font-size: 14px;
+      font-size: 12px;
+      line-height: 18px;
       grid-area: infoLine;
-      margin-block-start: 5px;
+      margin-block-start: 4px;
       overflow-wrap: anywhere;
       text-align: start;
 
@@ -265,10 +294,17 @@ $grid-mode-grab-bar-padding: 1em;
 
       @include is-sidebar-item {
         font-size: 12px;
+        line-height: 18px;
       }
 
       .channelName {
+        text-decoration: none;
+
         @include low-contrast-when-watched(var(--secondary-text-color));
+
+        &:hover {
+          color: var(--primary-text-color);
+        }
       }
     }
 
@@ -361,7 +397,7 @@ $grid-mode-grab-bar-padding: 1em;
     display: flex;
     flex-direction: column;
     min-block-size: 230px;
-    padding-block-end: $grid-mode-grab-bar-padding;
+    padding: 0;
     box-sizing: border-box;
     block-size: 100%;
 
@@ -385,12 +421,22 @@ $grid-mode-grab-bar-padding: 1em;
     }
 
     .title {
-      font-size: 18px;
+      font-size: 16px;
+      line-height: 22px;
     }
 
     .infoLine {
-      font-size: 13px;
-      margin-block-start: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      margin-block-start: 4px;
+
+      .channelName {
+        display: block;
+      }
+
+      .infoSeparator {
+        display: none;
+      }
     }
 
     .restArea {

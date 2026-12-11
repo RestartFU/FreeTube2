@@ -185,7 +185,10 @@
           v-if="!isLive && !isUpcoming && !isPremium && !isStation && !hideViews && viewCount != null"
           class="viewCount"
         >
-          <template v-if="channelId !== null || channelName !== null"> • </template>
+          <span
+            v-if="channelId !== null || channelName !== null"
+            class="infoSeparator"
+          > • </span>
           {{ t('Global.Counts.View Count', { count: formattedViewCount }, viewCount) }}
         </span>
         <span

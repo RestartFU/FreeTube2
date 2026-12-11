@@ -4,8 +4,7 @@
     :data-settings-search-label="label"
     :style="{
       color: textColor,
-      backgroundColor: backgroundColor,
-      borderColor: backgroundColor
+      backgroundColor: backgroundColor
     }"
     @click="click"
   >

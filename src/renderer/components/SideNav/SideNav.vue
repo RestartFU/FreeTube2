@@ -17,8 +17,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'rss']"
+          <FtOutlineIcon
+            name="subscriptions"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -38,8 +38,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'user-check']"
+          <FtOutlineIcon
+            name="channels"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -60,8 +60,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'fire']"
+          <FtOutlineIcon
+            name="trending"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -82,8 +82,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'users']"
+          <FtOutlineIcon
+            name="popular"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -104,8 +104,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'list']"
+          <FtOutlineIcon
+            name="playlists"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -126,8 +126,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'history']"
+          <FtOutlineIcon
+            name="history"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -148,8 +148,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'sliders-h']"
+          <FtOutlineIcon
+            name="settings"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -169,8 +169,8 @@
         <div
           class="thumbnailContainer"
         >
-          <FontAwesomeIcon
-            :icon="['fas', 'info-circle']"
+          <FtOutlineIcon
+            name="about"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -186,6 +186,12 @@
         v-if="!hideActiveSubscriptions"
         class="mobileHidden"
       >
+        <h2
+          v-if="isOpen && activeSubscriptions.length > 0"
+          class="navSectionTitle"
+        >
+          {{ $t("Subscriptions.Subscriptions") }}
+        </h2>
         <component
           :is="enableChannelLinks ? 'router-link' : 'span'"
           v-for="channel in activeSubscriptions"
@@ -202,8 +208,8 @@
             <img
               v-if="channel.thumbnail != null"
               class="channelThumbnail"
-              height="35"
-              width="35"
+              height="24"
+              width="24"
               loading="lazy"
               :src="channel.thumbnail"
               :alt="isOpen ? '' : channel.name"
@@ -233,6 +239,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
+import FtOutlineIcon from '../FtOutlineIcon/FtOutlineIcon.vue'
 import SideNavMoreOptions from '../SideNavMoreOptions/SideNavMoreOptions.vue'
 
 import store from '../../store/index'
@@ -275,9 +282,9 @@ const activeSubscriptions = computed(() => {
   const subscriptions = deepCopy(activeProfile.value.subscriptions)
 
   subscriptions.forEach(channel => {
-    // Change thumbnail size to 35x35, as that's the size we display it
+    // Change thumbnail size to 48x48, twice the 24px we display it at
     // so we don't need to download a bigger image (the default is 176x176)
-    channel.thumbnail = channel.thumbnail?.replace(/=s\d+/, '=s35')
+    channel.thumbnail = channel.thumbnail?.replace(/=s\d+/, '=s48')
   })
 
   const locale_ = locale.value

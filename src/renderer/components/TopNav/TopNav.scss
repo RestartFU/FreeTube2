@@ -8,23 +8,18 @@
 }
 
 .topNav {
-  align-content: center;
   align-items: center;
-  background-color: var(--card-bg-color);
-  box-shadow: 0 2px 1px 0 var(--primary-shadow-color);
-  display: flex;
-  block-size: 60px;
-  inset-inline: 0;
-  line-height: 60px;
+  background-color: var(--bg-color);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  block-size: 56px;
+  padding-inline: 16px;
+  box-sizing: border-box;
   position: sticky;
   inset-block-start: 0;
   inline-size: 100%;
   z-index: 4;
-
-  @media only screen and (width >= 961px) {
-    display: grid;
-    grid-template-columns: 1fr 440px 1fr;
-  }
 
   @include top-nav-is-colored {
     background-color: var(--primary-color);
@@ -32,10 +27,10 @@
 
   @media only screen and (width <= 680px) {
     position: fixed;
-
-    &:has(+ .sideNav + .routerView .floatingRefreshSection) {
-      box-shadow: none;
-    }
+    inset-inline: 0;
+    padding-inline: 8px;
+    gap: 8px;
+    border-block-end: 1px solid var(--divider-color);
   }
 }
 
@@ -46,43 +41,51 @@
 }
 
 .arrowDisabled :deep(.iconButton) {
-  filter: grayscale(1);
   background-color: inherit;
-  opacity: 0.4;
+  opacity: 0.35;
   pointer-events: auto;
   cursor: default;
   user-select: none;
 }
 
 .navButton {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 50%;
   border-style: none;
   background-color: transparent;
   color: var(--primary-text-color);
   cursor: pointer;
-  font-size: 20px;
-  line-height: 1em;
-  padding: 10px;
-  transition: background 0.2s ease-out;
+  padding: 0;
+  flex: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.historyArrow :deep(.iconButton) {
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--primary-text-color);
 }
 
 .navButton,
 :deep(.ftIconButton:not(.arrowDisabled) .iconButton) {
   &:hover {
-    background-color: var(--side-nav-hover-color);
-    color: var(--side-nav-hover-text-color);
-    transition: background 0.2s ease-in;
+    background-color: var(--chip-bg);
   }
 
   &:active {
-    background-color: var(--tertiary-text-color);
-    color: var(--side-nav-active-text-color);
-    transition: background 0.2s ease-in;
+    background-color: var(--chip-hover-bg);
   }
 }
 
-.navIcon {
-  inline-size: 1em;
+.navButton:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .topNavBarColor .navButton,
@@ -98,21 +101,21 @@
   }
 }
 
-
 .navFilterButton {
-  $effect-distance: 20px;
+  margin-inline-start: 8px;
+  background-color: var(--chip-bg);
 
-  margin-inline-start: $effect-distance;
+  &:hover {
+    background-color: var(--chip-hover-bg);
+  }
 
   &.filterChanged {
-    /* stylelint-disable-next-line value-no-invalid */
-    box-shadow: 0 0 $effect-distance var(--primary-color);
-    color: var(--primary-color);
+    color: var(--yt-link-color);
+    box-shadow: inset 0 0 0 2px var(--yt-link-color);
 
     @include top-nav-is-colored {
-      /* stylelint-disable-next-line value-no-invalid */
-      box-shadow: 0 0 $effect-distance var(--text-with-main-color);
       color: var(--text-with-main-color);
+      box-shadow: inset 0 0 0 2px var(--text-with-main-color);
     }
   }
 }
@@ -120,12 +123,11 @@
 .side {
   align-items: center;
   display: flex;
-  gap: 3px;
-  margin-block: 0;
-  margin-inline: 6px;
+  gap: 4px;
 
   &.profiles {
     justify-content: flex-end;
+    gap: 8px;
   }
 
   .navSearchButton {
@@ -142,78 +144,58 @@
 
   .logo {
     align-items: center;
-    cursor: pointer;
     display: flex;
-    padding-block: 0;
-    padding-inline: 10px 25px;
+    block-size: 40px;
+    padding-inline: 12px;
+    border-radius: 20px;
+    font-size: 26px;
+    transition: background-color 0.15s ease-out;
 
     &:hover {
-      background-color: var(--side-nav-hover-color);
-      color: var(--side-nav-hover-text-color);
-      transition: background 0.2s ease-in;
-
-      @include top-nav-is-colored {
-        background-color: var(--primary-color-hover);
-      }
+      background-color: var(--chip-bg);
     }
 
-    &:active {
-      background-color: var(--tertiary-text-color);
-      transition: background 0.2s ease-in;
-
-      @include top-nav-is-colored {
-        background-color: var(--primary-color-active);
-      }
+    &:focus-visible {
+      outline: 2px solid var(--primary-text-color);
+      outline-offset: 2px;
     }
 
-    .logoIcon {
-      background-image: var(--logo-icon);
-      background-position: right top;
-      background-repeat: no-repeat;
-      background-size: 25px;
-      block-size: 25px;
-      inline-size: 25px;
-
-      @include top-nav-is-colored {
-        background-image: var(--logo-icon-bar-color);
-      }
-    }
-
-    .logoText {
-      background-image: var(--logo-text);
-      background-position: right top;
-      background-repeat: no-repeat;
-      background-size: 100px;
-      block-size: 40px;
-      margin-inline-start: 5px;
-      position: relative;
-      inset-block-start: -3px;
-      inline-size: 100px;
-
-      @media only screen and (width <= 680px) {
-        display: none;
-      }
-
-      @include top-nav-is-colored {
-        background-image: var(--logo-text-bar-color);
-      }
+    @include top-nav-is-colored {
+      --logo-mark-bars: var(--text-with-main-color);
+      --logo-mark-play: var(--text-with-main-color);
     }
   }
 }
 
 .middle {
-  flex: 1;
-  max-inline-size: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-inline-size: 0;
+
+  .historyArrow {
+    @media only screen and (width <= 680px) {
+      display: none;
+    }
+  }
 
   .searchContainer {
     align-items: center;
     display: flex;
+    flex: 0 1 640px;
+    min-inline-size: 0;
+    margin-inline-start: 12px;
+    line-height: normal;
 
     @media only screen and (width <= 680px) {
-      background-color: var(--side-nav-color);
+      background-color: var(--bg-color);
       inset-inline: 0;
       position: fixed;
-      inset-block-start: 60px;
+      inset-block-start: 56px;
+      margin: 0;
+      padding: 8px;
+      border-block-end: 1px solid var(--divider-color);
 
       @include top-nav-is-colored {
         background-color: var(--primary-color-hover);
@@ -222,6 +204,7 @@
 
     .searchInput {
       flex: 1;
+      min-inline-size: 0;
     }
   }
 }

@@ -85,7 +85,7 @@ body[dir='rtl'] .ft-input-component.search.showClearTextButton:focus-within .inp
 }
 
 .search .clearInputTextButton {
-  inset-block-start: 12px;
+  inset-block-start: 2px;
 }
 
 .forceTextColor .clearInputTextButton {
@@ -100,14 +100,67 @@ body[dir='rtl'] .ft-input-component.search.showClearTextButton:focus-within .inp
   box-sizing: border-box;
   outline: none;
   inline-size: 100%;
-  padding: 1rem;
-  border: 0;
+  padding-block: 0;
+  padding-inline: 12px;
+  border: 1px solid var(--search-border-color);
   margin-block-end: 10px;
+  font-family: inherit;
   font-size: 16px;
-  block-size: 45px;
-  color: var(--secondary-text-color);
-  border-radius: 5px;
+  block-size: 40px;
+  color: var(--primary-text-color);
+  border-radius: 8px;
   background-color: var(--search-bar-color);
+  transition: border-color 0.15s ease-out;
+}
+
+.ft-input:focus {
+  border-color: var(--yt-link-color);
+}
+
+.search .inputWrapper {
+  display: flex;
+}
+
+.search .ft-input {
+  margin-block-end: 0;
+  padding-inline: 16px;
+  border-start-start-radius: 40px;
+  border-end-start-radius: 40px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.ft-input-component.search.showActionButton .ft-input {
+  padding-inline-end: 16px;
+}
+
+.search .inputAction,
+.search .inputAction.enabled {
+  position: static;
+  flex: none;
+  inline-size: 64px;
+  block-size: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--search-border-color);
+  border-inline-start: 0;
+  border-radius: 0;
+  border-start-end-radius: 40px;
+  border-end-end-radius: 40px;
+  background-color: var(--search-button-bg);
+  font-size: 18px;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.search .inputAction:hover,
+.search .inputAction.enabled:hover {
+  background-color: var(--chip-bg);
+}
+
+.search .inputAction:active,
+.search .inputAction.enabled:active {
+  background-color: var(--chip-hover-bg);
 }
 
 .ftcomponent ::placeholder {
@@ -204,21 +257,24 @@ body[dir='rtl'] .ft-input-component.search.showClearTextButton:focus-within .inp
   inline-size: 100%;
   list-style: none;
   margin: 0;
-  padding-block: 5px;
+  margin-block-start: 4px;
+  padding-block: 12px 8px;
   padding-inline: 0;
   z-index: 10;
-  border-radius: 0 0 5px 5px;
+  border-radius: 12px;
   overflow-wrap: break-word;
-  box-shadow: 0 0 10px var(--scrollbar-color-hover);
-  background-color: var(--search-bar-color);
+  box-shadow: 0 4px 32px rgb(0 0 0 / 16%), 0 0 0 1px var(--divider-color);
+  background-color: var(--menu-bg);
 }
 
 .list li {
   display: flex;
   justify-content: space-between;
   padding-block: 0;
-  line-height: 2rem;
-  padding-inline: 15px;
+  line-height: 32px;
+  padding-inline: 16px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
 .optionWrapper {
@@ -251,6 +307,5 @@ body[dir='rtl'] .ft-input-component.search.showClearTextButton:focus-within .inp
 }
 
 .hover {
-  background-color: var(--scrollbar-color-hover);
-  color: var(--scrollbar-text-color-hover);
+  background-color: var(--chip-bg);
 }

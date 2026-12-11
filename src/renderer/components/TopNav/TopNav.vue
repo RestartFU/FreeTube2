@@ -10,18 +10,36 @@
         :title="expandCollapseSideBarLabel"
         @click="toggleSideNav"
       >
-        <FontAwesomeIcon
-          class="navIcon"
-          :icon="['fas', 'bars']"
-        />
+        <FtOutlineIcon name="menu" />
       </button>
+      <RouterLink
+        v-if="!hideHeaderLogo"
+        class="logo"
+        dir="ltr"
+        :title="headerLogoTitle"
+        :aria-label="headerLogoTitle"
+        :to="landingPage"
+      >
+        <FtLogoMark class="logoMark" />
+      </RouterLink>
+      <button
+        v-if="!hideSearchBar"
+        class="navSearchButton navButton"
+        :aria-label="t('Search Bar.Open Search Container')"
+        :title="t('Search Bar.Open Search Container')"
+        @click="toggleSearchContainer"
+      >
+        <FtOutlineIcon name="search" />
+      </button>
+    </div>
+    <div class="middle">
       <FtIconButton
-        class="navIconButton"
+        class="navIconButton historyArrow"
         :disabled="isArrowBackwardDisabled"
         :class="{ arrowDisabled: isArrowBackwardDisabled }"
         :icon="['fas', 'arrow-left']"
         :theme="null"
-        :size="20"
+        :size="18"
         :use-shadow="false"
         dropdown-position-x="right"
         :dropdown-options="navigationHistoryDropdownOptions"
@@ -30,12 +48,12 @@
         @click="historyBack"
       />
       <FtIconButton
-        class="navIconButton"
+        class="navIconButton historyArrow"
         :disabled="isArrowForwardDisabled"
         :class="{ arrowDisabled: isArrowForwardDisabled }"
         :icon="['fas', 'arrow-right']"
         :theme="null"
-        :size="20"
+        :size="18"
         :use-shadow="false"
         dropdown-position-x="right"
         :dropdown-options="navigationHistoryDropdownOptions"
@@ -43,45 +61,6 @@
         :title="forwardText"
         @click="historyForward"
       />
-      <button
-        v-if="!hideSearchBar"
-        class="navSearchButton navButton"
-        :aria-label="t('Search Bar.Open Search Container')"
-        :title="t('Search Bar.Open Search Container')"
-        @click="toggleSearchContainer"
-      >
-        <FontAwesomeIcon
-          class="navIcon"
-          :icon="['fas', 'search']"
-        />
-      </button>
-      <button
-        class="navNewWindowButton navButton"
-        :aria-label="t('Open New Window')"
-        :title="newWindowText"
-        @click="createNewWindow"
-      >
-        <FontAwesomeIcon
-          class="navIcon"
-          :icon="['fas', 'clone']"
-        />
-      </button>
-      <RouterLink
-        v-if="!hideHeaderLogo"
-        class="logo"
-        dir="ltr"
-        :title="headerLogoTitle"
-        :to="landingPage"
-      >
-        <div
-          class="logoIcon"
-        />
-        <div
-          class="logoText"
-        />
-      </RouterLink>
-    </div>
-    <div class="middle">
       <div
         v-if="!hideSearchBar"
         v-show="showSearchContainer"
@@ -110,19 +89,25 @@
           :title="t('Search Filters.Search Filters')"
           @click="showSearchFilters"
         >
-          <FontAwesomeIcon
-            class="navIcon"
-            :icon="['fas', 'filter']"
-          />
+          <FtOutlineIcon name="filter" />
         </button>
       </div>
     </div>
-    <FtProfileSelector class="side profiles" />
+    <div class="side profiles">
+      <button
+        class="navNewWindowButton navButton"
+        :aria-label="t('Open New Window')"
+        :title="newWindowText"
+        @click="createNewWindow"
+      >
+        <FtOutlineIcon name="newWindow" />
+      </button>
+      <FtProfileSelector />
+    </div>
   </nav>
 </template>
 
 <script setup>
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -130,6 +115,8 @@ import { useRoute, useRouter } from 'vue-router'
 import FtInput from '../FtInput/FtInput.vue'
 import FtProfileSelector from '../FtProfileSelector/FtProfileSelector.vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
+import FtLogoMark from '../FtLogoMark/FtLogoMark.vue'
+import FtOutlineIcon from '../FtOutlineIcon/FtOutlineIcon.vue'
 
 import store from '../../store/index'
 

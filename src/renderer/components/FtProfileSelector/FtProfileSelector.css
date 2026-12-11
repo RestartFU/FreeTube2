@@ -1,6 +1,6 @@
 .colorOption {
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: 32px;
+  block-size: 32px;
   cursor: pointer;
   align-items: center;
   display: flex;
@@ -9,11 +9,17 @@
 }
 
 .colorOption:hover {
-  box-shadow: 0 0 0 2px var(--side-nav-hover-color);
+  box-shadow: 0 0 0 4px var(--chip-bg);
+}
+
+.colorOption:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .initial {
-  font-size: 20px;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1em;
   text-align: center;
   user-select: none;
@@ -22,17 +28,18 @@
 .profileList {
   display: inline;
   position: absolute;
-  inset-block-start: 60px;
-  inset-inline-end: 10px;
-  min-inline-size: 250px;
+  inset-block-start: 52px;
+  inset-inline-end: 16px;
+  min-inline-size: 280px;
   block-size: auto;
-  padding: 5px;
-  background-color: var(--card-bg-color);
-  box-shadow: 0 0 4px var(--scrollbar-color-hover);
+  padding: 8px;
+  border-radius: 12px;
+  background-color: var(--menu-bg);
+  box-shadow: 0 4px 32px rgb(0 0 0 / 16%), 0 0 0 1px var(--divider-color);
 }
 
 .profileWrapper {
-  margin-block-start: 60px;
+  margin-block-start: 48px;
   block-size: auto;
   overflow-block: auto;
 
@@ -55,6 +62,7 @@ Height adjust for profile list so it won't cover navbar.  */
 .profile {
   cursor: pointer;
   block-size: 50px;
+  border-radius: 8px;
   transition: background 0.2s ease-out;
 }
 

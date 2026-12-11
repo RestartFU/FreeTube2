@@ -41,6 +41,17 @@ body {
   --logo-primary-color: var(--primary-text-color);
   --logo-secondary-color: var(--primary-text-color);
   --logo-tertiary-color: var(--primary-text-color);
+  --chip-bg: var(--side-nav-hover-color);
+  --chip-hover-bg: var(--side-nav-active-color);
+  --divider-color: var(--scrollbar-color);
+  --search-border-color: var(--scrollbar-color);
+  --search-button-bg: var(--side-nav-hover-color);
+  --menu-bg: var(--card-bg-color);
+  --overlay-text-color: #fff;
+  --hover-overlay: rgb(127 127 127 / 15%);
+  --yt-link-color: var(--accent-color);
+  --logo-mark-bars: var(--primary-text-color);
+  --logo-mark-play: var(--primary-text-color);
 }
 
 /*************** RULE TWEAKS ***************/
@@ -70,6 +81,8 @@ body:not(.hotPink, .pastelPink) {
   --logo-primary-color: #f33;
   --logo-secondary-color: #29abe1;
   --logo-tertiary-color: #000;
+  --logo-mark-bars: #f33;
+  --logo-mark-play: var(--primary-text-color);
 }
 
 /* Text "app" should be visible but retain FreeTube color logo */
@@ -170,40 +183,59 @@ it can be safely elided. This looks quite pleasant on this theme. */
 
 .system[data-system-theme*='light'],
 .light {
-  --primary-text-color: #212121;
-  --secondary-text-color: #424242;
-  --tertiary-text-color: #757575;
-  --primary-shadow-color: rgb(200 200 200 / 75%);
-  --title-color: #3f7ac6;
-  --bg-color: #f1f1f1;
+  --primary-text-color: #0f0f0f;
+  --secondary-text-color: #606060;
+  --tertiary-text-color: #909090;
+  --primary-shadow-color: rgb(0 0 0 / 10%);
+  --title-color: #0f0f0f;
+  --bg-color: #fff;
   --favorite-icon-color: #0c0;
   --card-bg-color: #fff;
-  --secondary-card-bg-color: #eee;
+  --secondary-card-bg-color: #f2f2f2;
   --scrollbar-color: #ccc;
-  --scrollbar-color-hover: #bdbdbd;
+  --scrollbar-color-hover: #909090;
   --side-nav-color: #fff;
-  --side-nav-hover-color: #e0e0e0;
-  --side-nav-active-color: #757575;
-  --side-nav-current-color: #d0d0d0;
-  --search-bar-color: #f5f5f5;
+  --side-nav-hover-color: #f2f2f2;
+  --side-nav-active-color: #e5e5e5;
+  --side-nav-current-color: #f2f2f2;
+  --search-bar-color: #fff;
+  --chip-bg: rgb(0 0 0 / 5%);
+  --chip-hover-bg: rgb(0 0 0 / 10%);
+  --divider-color: rgb(0 0 0 / 10%);
+  --search-border-color: #d3d3d3;
+  --search-button-bg: #f8f8f8;
+  --menu-bg: #fff;
+  --overlay-text-color: #fff;
+  --hover-overlay: rgb(0 0 0 / 6%);
+  --yt-link-color: #065fd4;
 }
 
 .system[data-system-theme*='dark'],
 .dark {
-  --primary-text-color: #eee;
-  --secondary-text-color: #ddd;
-  --tertiary-text-color: #999;
-  --title-color: #eee;
-  --bg-color: #212121;
+  --primary-text-color: #f1f1f1;
+  --secondary-text-color: #aaa;
+  --tertiary-text-color: #717171;
+  --title-color: #f1f1f1;
+  --bg-color: #0f0f0f;
   --favorite-icon-color: #0f0;
-  --card-bg-color: #303030;
-  --secondary-card-bg-color: rgb(0 0 0 / 75%);
-  --scrollbar-color: #414141;
-  --scrollbar-color-hover: #757575;
-  --side-nav-color: #262626;
-  --side-nav-hover-color: #212121;
-  --side-nav-active-color: #303030;
-  --search-bar-color: #262626;
+  --card-bg-color: #0f0f0f;
+  --secondary-card-bg-color: #272727;
+  --scrollbar-color: #3f3f3f;
+  --scrollbar-color-hover: #717171;
+  --side-nav-color: #0f0f0f;
+  --side-nav-hover-color: #272727;
+  --side-nav-active-color: #3f3f3f;
+  --side-nav-current-color: #272727;
+  --search-bar-color: #121212;
+  --chip-bg: rgb(255 255 255 / 10%);
+  --chip-hover-bg: rgb(255 255 255 / 20%);
+  --divider-color: rgb(255 255 255 / 10%);
+  --search-border-color: #303030;
+  --search-button-bg: #222;
+  --menu-bg: #282828;
+  --overlay-text-color: #fff;
+  --hover-overlay: rgb(255 255 255 / 10%);
+  --yt-link-color: #3ea6ff;
 }
 
 .black {
@@ -2147,19 +2179,20 @@ a:visited {
 }
 
 ::-webkit-scrollbar {
-  inline-size: auto;
-  block-size: auto;
+  inline-size: 12px;
+  block-size: 12px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-color);
-  border-radius: 6px;
-  border: 2px solid transparent;
+  border-radius: 8px;
+  border: 3px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  border: 0;
+  border-width: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover,

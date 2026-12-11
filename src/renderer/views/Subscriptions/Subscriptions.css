@@ -1,5 +1,5 @@
 .card {
-  inline-size: 85%;
+  inline-size: 100%;
   margin-block: 0 60px;
   margin-inline: auto;
 }
@@ -8,38 +8,60 @@
   color: var(--tertiary-text-color);
 }
 
-.tabs {
-  inline-size: 100%;
-  margin-block: -3px 10px;
-  color: var(--tertiary-text-color);
+.card > h2 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.selectedTab {
-  border-block-end: 3px solid var(--primary-color);
-  color: var(--primary-text-color);
-  font-weight: bold;
-  box-sizing: border-box;
-  margin-block-end: -3px;
+.tabs {
+  inline-size: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-block: 0 24px;
+  padding-block: 0;
 }
 
 .tab {
-  text-align: center;
-  padding: 15px;
-  font-size: 1.1em;
+  display: inline-flex;
+  align-items: center;
+  block-size: 32px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
   cursor: pointer;
-  align-self: flex-end;
+  transition: background-color 0.15s ease-out;
 }
 
 .tab:hover {
-  font-weight: bold;
+  background-color: var(--chip-hover-bg);
 }
 
-.subscriptionIcon {
-  color: var(--primary-color);
+.tab:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+}
+
+.tab.selectedTab {
+  background-color: var(--primary-text-color);
+  color: var(--bg-color);
+}
+
+.tab .subscriptionIcon {
+  display: none;
 }
 
 @media only screen and (width <= 680px) {
   .card {
-    inline-size: 90%;
+    inline-size: 100%;
   }
 }

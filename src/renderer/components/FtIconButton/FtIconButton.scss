@@ -17,25 +17,19 @@
   line-height: 1em;
   transition: background 0.15s ease-out;
 
-  &.shadow {
-    box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
-  }
-
   &.base {
-    background-color: var(--card-bg-color);
+    background-color: var(--chip-bg);
     color: var(--primary-text-color);
 
     &:not(.disabled) {
       &:hover,
       &:focus-visible,
       &.pressed {
-        background-color: var(--side-nav-hover-color);
-        color: var(--side-nav-hover-text-color);
+        background-color: var(--chip-hover-bg);
       }
 
       &.active {
-        background-color: var(--side-nav-active-color);
-        color: var(--side-nav-active-text-color);
+        background-color: var(--chip-hover-bg);
       }
     }
   }
@@ -44,13 +38,11 @@
     &:hover,
     &:focus-visible,
     &.pressed {
-      background-color: var(--side-nav-hover-color);
-      color: var(--side-nav-hover-text-color);
+      background-color: var(--chip-bg);
     }
 
     &.active {
-      background-color: var(--side-nav-active-color);
-      color: var(--side-nav-active-text-color);
+      background-color: var(--chip-hover-bg);
     }
   }
 
@@ -129,11 +121,13 @@
 }
 
 .iconDropdown {
-  background-color: var(--side-nav-color);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
-  color: var(--secondary-text-color);
+  background-color: var(--menu-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
+  color: var(--primary-text-color);
   display: inline;
-  font-size: 12px;
+  font-size: 14px;
+  padding-block: 8px;
   list-style-type: none;
   position: absolute;
   text-align: center;
@@ -177,38 +171,33 @@
     cursor: pointer;
     margin: 0;
     padding-block: 8px;
-    padding-inline: 10px;
+    padding-inline: 16px;
+    line-height: 20px;
     text-align: start;
-    transition: background 0.2s ease-out;
+    transition: background 0.15s ease-out;
     white-space: nowrap;
 
     &:hover,
     &:focus-visible,
     &.pressed,
     &.active {
-      background-color: var(--side-nav-hover-color);
-      color: var(--side-nav-hover-text-color);
-      transition: background 0.2s ease-in;
+      background-color: var(--chip-bg);
     }
 
     &.active {
-      font-weight: 600;
+      font-weight: 500;
       display: flex;
       gap: 6px;
     }
 
     &:active {
-      background-color: var(--side-nav-active-color);
-      color: var(--side-nav-active-text-color);
-      transition: background 0.1s ease-in;
+      background-color: var(--chip-hover-bg);
     }
   }
 
   .listItemDivider {
-    border-block-start: 1px solid var(--tertiary-text-color);
-    margin-block: 1px;
-    // Too "visible" with current color
-    opacity: 0.5;
+    border-block-start: 1px solid var(--divider-color);
+    margin-block: 8px;
     inline-size: 100%;
   }
 }
