@@ -4,7 +4,7 @@
       <h2>
         {{ $t("Profile.Other Channels") }}
       </h2>
-      <FtFlexBox>
+      <FtFlexBox class="filterRow">
         <FtSelect
           :placeholder="$t('Profile.Profile Filter')"
           :value="profileIdList[filteredProfileIndex]"
@@ -20,7 +20,7 @@
       >
         {{ selectedText }}
       </p>
-      <FtFlexBox>
+      <FtFlexBox class="channelList">
         <FtChannelBubble
           v-for="channel in channels"
           :key="channel.id"
@@ -34,6 +34,7 @@
       </FtFlexBox>
       <FtFlexBox
         v-if="showUnsubscribeButton"
+        class="actions"
       >
         <FtButton
           :label="$t('Profile.Select All')"

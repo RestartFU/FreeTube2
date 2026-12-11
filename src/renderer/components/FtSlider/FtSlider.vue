@@ -1,9 +1,14 @@
 <template>
   <label
     class="pure-material-slider"
+    :class="{ disabled }"
     :for="id"
     :data-settings-search-label="label"
+    :style="{ '--slider-fill': fillPercentage + '%' }"
   >
+    <span class="label">
+      {{ $t('Display Label', {label: label, value: displayLabel}) }}
+    </span>
     <input
       :id="id"
       v-model.number="currentValue"
@@ -15,9 +20,6 @@
       :step="step"
       @change="change"
     >
-    <span class="label">
-      {{ $t('Display Label', {label: label, value: displayLabel}) }}
-    </span>
   </label>
 </template>
 
@@ -72,6 +74,11 @@ const displayLabel = computed(() => {
   } else {
     return `${currentValue.value}${props.valueExtension}`
   }
+})
+
+const fillPercentage = computed(() => {
+  const range = props.maxValue - props.minValue
+  return range > 0 ? ((currentValue.value - props.minValue) / range) * 100 : 0
 })
 
 function change() {

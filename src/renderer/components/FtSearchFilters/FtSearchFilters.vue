@@ -7,7 +7,7 @@
       <div class="titleContainer">
         <h2
           :id="labelId"
-          class="center"
+          class="title"
         >
           {{ title }}
         </h2>
@@ -18,14 +18,13 @@
           @click="clearFilters"
         >
           <FontAwesomeIcon
-            class="clearFilterIcon"
             :icon="['fas', 'filter-circle-xmark']"
           />
         </button>
       </div>
     </template>
 
-    <FtFlexBox class="radioFlexBox">
+    <div class="radioFlexBox">
       <FtRadioButton
         v-model="typeValue"
         :title="$t('Search Filters.Type.Type')"
@@ -61,7 +60,7 @@
         :values="PRIORITIZE_VALUES"
         class="searchRadio"
       />
-    </FtFlexBox>
+    </div>
     <div class="searchFilterCloseButtonContainer">
       <FtButton
         :label="$t('Close')"
@@ -77,7 +76,6 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtRadioButton from '../FtRadioButton/FtRadioButton.vue'
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
 import FtButton from '../FtButton/FtButton.vue'

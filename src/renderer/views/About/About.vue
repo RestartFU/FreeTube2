@@ -1,39 +1,43 @@
 <template>
-  <div>
-    <FtCard class="card">
-      <h2>
-        <FontAwesomeIcon
-          :icon="['fas', 'info-circle']"
-          class="headingIcon"
-        />
-        {{ $t("About.About") }}
-      </h2>
-      <section class="brand">
-        <FtLogoFull class="logo" />
-        <div class="version">
-          {{ versionNumber }} {{ $t("About.Beta") }}
-        </div>
-      </section>
-      <section class="about-chunks">
-        <figure
-          v-for="chunk in chunks"
-          :key="chunk.title"
-          class="chunk"
+  <div class="aboutPage">
+    <h2 class="pageTitle">
+      {{ $t("About.About") }}
+    </h2>
+    <section class="brand">
+      <FtLogoMark class="logo" />
+      <div class="brandText">
+        <p
+          class="appName"
+          lang="en"
+          dir="ltr"
         >
-          <FontAwesomeIcon
-            class="icon"
-            :icon="chunk.icon"
-          />
-          <h3 class="title">
-            {{ chunk.title }}
-          </h3>
-          <div
-            v-safer-html="chunk.content"
-            class="content"
-          />
-        </figure>
-      </section>
-    </FtCard>
+          FreeTube
+        </p>
+        <p class="version">
+          {{ versionNumber }} {{ $t("About.Beta") }}
+        </p>
+      </div>
+    </section>
+    <section class="about-chunks">
+      <figure
+        v-for="chunk in chunks"
+        :key="chunk.title"
+        class="chunk"
+      >
+        <FontAwesomeIcon
+          class="icon"
+          :icon="chunk.icon"
+          fixed-width
+        />
+        <h3 class="title">
+          {{ chunk.title }}
+        </h3>
+        <div
+          v-safer-html="chunk.content"
+          class="content"
+        />
+      </figure>
+    </section>
   </div>
 </template>
 
@@ -42,8 +46,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import FtCard from '../../components/ft-card/ft-card.vue'
-import FtLogoFull from '../../components/FtLogoFull/FtLogoFull.vue'
+import FtLogoMark from '../../components/FtLogoMark/FtLogoMark.vue'
 import { vSaferHtml } from '../../directives/vSaferHtml.js'
 
 import { ABOUT_BITCOIN_ADDRESS } from '../../../constants'

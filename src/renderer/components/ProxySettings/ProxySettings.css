@@ -1,15 +1,19 @@
-.protocol-dropdown {
-  margin-block-end: 1rem;
-}
-
 .proxy-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-block: 0 8px;
   padding-block: 12px;
-  padding-inline: 4%;
-  background-color: var(--accent-color);
-  color: var(--text-with-accent-color);
-  font-weight: bold;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background-color: var(--secondary-card-bg-color);
+  color: var(--primary-text-color);
 }
 
 .warning-icon {
-  font-size: large;
+  flex: 0 0 auto;
+  font-size: 20px;
+  color: var(--accent-color);
 }

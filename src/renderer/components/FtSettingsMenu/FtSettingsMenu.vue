@@ -3,10 +3,6 @@
     class="settingsMenu"
   >
     <h2 class="header">
-      <FontAwesomeIcon
-        :icon="['fas', 'sliders-h']"
-        class="headingIcon"
-      />
       {{ $t('Settings.Settings') }}
     </h2>
     <a
@@ -17,19 +13,16 @@
       :class="{ active: activeSection === settingsSection.type }"
       href="javascript:;"
       :data-section="settingsSection.type"
+      :aria-current="activeSection === settingsSection.type ? 'true' : null"
       @click.stop="goToSettingsSection"
       @keydown.enter.stop="goToSettingsSection"
     >
-      <div class="titleContent">
-        <div class="iconAndTitleText">
-          <FontAwesomeIcon
-            :icon="settingsSection.icon"
-            class="titleIcon"
-          />
-          {{ settingsSection.title }}
-        </div>
-        <div class="titleUnderline" />
-      </div>
+      <FontAwesomeIcon
+        :icon="settingsSection.icon"
+        class="titleIcon"
+        fixed-width
+      />
+      <span class="titleText">{{ settingsSection.title }}</span>
     </a>
   </menu>
 </template>

@@ -1,5 +1,4 @@
 .experimental-warning {
-  text-align: center;
-  font-weight: bold;
-  padding-inline: 4%;
+  margin-block: 0 8px;
+  color: var(--secondary-text-color);
 }

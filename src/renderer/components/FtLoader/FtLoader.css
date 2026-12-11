@@ -29,44 +29,27 @@
   block-size: 85vb;
 }
 
-/*
-* Thanks to @tobiasahlin for the loading animation.
-* Find it here: http://tobiasahlin.com/spinkit/
-* Twitter: https://twitter.com/tobiasahlin
-*/
-
 .spinner {
-  inline-size: 40px;
-  block-size: 40px;
-  position: relative;
+  box-sizing: border-box;
+  inline-size: 36px;
+  block-size: 36px;
   margin-block: 100px;
   margin-inline: auto;
-}
-
-.double-bounce1,
-.double-bounce2 {
-  inline-size: 100%;
-  block-size: 100%;
+  border: 3px solid transparent;
+  border-block-start-color: var(--secondary-text-color);
+  border-inline-end-color: var(--secondary-text-color);
   border-radius: 50%;
-  opacity: 0.6;
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  background-color: var(--primary-color);
-  animation: sk-bounce 2s infinite ease-in-out;
+  animation: spin 0.8s linear infinite;
 }
 
-.double-bounce2 {
-  animation-delay: -1s;
-}
-
-@keyframes sk-bounce {
-  0%,
-  100% {
-    transform: scale(0);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
+}
 
-  50% {
-    transform: scale(1);
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
   }
 }

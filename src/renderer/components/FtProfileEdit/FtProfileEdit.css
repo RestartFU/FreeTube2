@@ -1,90 +1,128 @@
 h2 {
-  text-align: center;
+  margin-block: 0 16px;
+  color: var(--primary-text-color);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 h3 {
-  margin-block: 0 10px;
-  text-align: center;
+  margin-block: 0 12px;
+  color: var(--primary-text-color);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
 }
 
 .message {
-  color: var(--tertiary-text-color);
+  color: var(--secondary-text-color);
 }
 
 .profileName,
 .colorSelection {
-  margin: auto;
-  inline-size: 350px;
+  inline-size: 360px;
+  max-inline-size: 100%;
 }
 
 .profileEdit {
   flex-direction: column;
-  column-gap: 10px;
-}
-
-.profileEdit > * {
-  flex: 1;
+  align-items: stretch;
+  gap: 32px;
 }
 
 .colorOptions {
-  margin-inline: auto;
-  justify-content: center;
-  min-inline-size: 250px;
+  justify-content: flex-start;
+  gap: 8px;
+  max-inline-size: 560px;
 }
 
 .customColorSection {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin-block-start: 5px;
+  gap: 12px;
+  margin-block: 16px 12px;
+  color: var(--primary-text-color);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.customColorSection input[type='color'] {
+  inline-size: 40px;
+  block-size: 32px;
+  padding: 0;
+  border: 1px solid var(--search-border-color);
+  border-radius: 8px;
+  background-color: var(--search-bar-color);
+  cursor: pointer;
 }
 
 .colorOption {
-  inline-size: 40px;
-  block-size: 40px;
-  margin: 2px;
+  inline-size: 36px;
+  block-size: 36px;
+  margin: 0;
   cursor: pointer;
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--divider-color);
+  transition: transform 0.15s ease-out;
+}
+
+.colorOption:hover {
+  transform: scale(1.1);
+}
+
+.colorOption:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .initial {
-  font-size: 37.5px;
+  font-size: 36px;
   text-align: center;
   user-select: none;
 }
 
 .colorOption:has(.initial) {
-  inline-size: 75px;
-  block-size: 75px;
+  inline-size: 80px;
+  block-size: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: default;
+  transform: none;
 }
 
 .profilePreviewSection {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.profilePreviewSection :deep(.ft-flex-box) {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.profilePreviewSection :deep(.btn) {
+  margin: 0;
 }
 
 .secondEditRow {
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: space-evenly;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
 }
 
 .card {
-  inline-size: 85%;
-  margin-block: 0 60px;
-  margin-inline: auto;
+  margin: 0;
+  padding-block: 24px 60px;
+  border-radius: 0;
+  background-color: transparent;
+  border-block-start: 1px solid var(--divider-color);
 }
 
-@media only screen and (width <= 680px) {
-  .card {
-    inline-size: 90%;
+@media only screen and (width <= 800px) {
+  .secondEditRow {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

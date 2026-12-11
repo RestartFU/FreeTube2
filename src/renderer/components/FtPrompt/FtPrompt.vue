@@ -11,7 +11,7 @@
       <FtCard
         ref="promptCard"
         class="promptCard"
-        :class="{ autosize, [theme]: true }"
+        :class="{ autosize, confirm: !slots.default, [theme]: true }"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="id"
@@ -22,7 +22,7 @@
         >
           <h2
             :id="id"
-            class="center"
+            class="promptTitle"
           >
             {{ label }}
           </h2>
@@ -32,13 +32,13 @@
           <p
             v-for="extraLabel in extraLabels"
             :key="extraLabel"
-            class="center"
+            class="extraLabel"
           >
             <strong>
               {{ extraLabel }}
             </strong>
           </p>
-          <FtFlexBox>
+          <FtFlexBox class="promptOptions">
             <FtButton
               v-for="(option, index) in optionNames"
               :key="index"
@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, useId, useTemplateRef } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, useId, useSlots, useTemplateRef } from 'vue'
 
 import store from '../../store/index'
 
@@ -102,6 +102,7 @@ const props = defineProps({
 const emit = defineEmits(['click'])
 
 const id = useId()
+const slots = useSlots()
 
 const promptCard = useTemplateRef('promptCard')
 

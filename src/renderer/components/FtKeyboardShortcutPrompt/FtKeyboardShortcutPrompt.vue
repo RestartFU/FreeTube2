@@ -28,7 +28,7 @@
           :key="secondarySection.title"
           class="secondarySection"
         >
-          <h3 class="center">
+          <h3>
             {{ secondarySection.title }}
           </h3>
           <div class="labelsAndShortcuts">
