@@ -1,30 +1,23 @@
 @mixin dual-column-template {
-  grid-template: 'video video sidebar' 0fr 'info info sidebar' auto 'info info sidebar' 1fr / 1fr 1fr 1fr;
+  grid-template: 'video sidebar' auto 'info sidebar' 1fr / minmax(0, 1fr) 402px;
 }
 
 @mixin theatre-mode-template {
-  grid-template: 'video video video' auto 'info info sidebar' auto 'info info sidebar' auto / 1fr 1fr 1fr;
+  grid-template: 'video video' auto 'info sidebar' 1fr / minmax(0, 1fr) 402px;
 }
 
 @mixin single-column-template {
-  grid-template: 'video' auto 'info' auto 'sidebar' auto / auto;
+  grid-template: 'video' auto 'info' auto 'sidebar' auto / minmax(0, 1fr);
 }
 
 .ageRestricted {
-  @include single-column-template;
-
-  display: inline-block;
-  max-inline-size: calc(80vb * 1.78);
-
-  @media only screen and (width >= 1051px) {
-    inline-size: 300%;
-  }
+  grid-column: 1 / -1;
 }
 
 .premiereDate {
   align-items: center;
   background-color: rgb(0 0 0 / 80%);
-  border-radius: 5px;
+  border-radius: 12px;
   inset-block-end: 12px;
   color: #fff;
   display: flex;
@@ -62,7 +55,13 @@
   @include dual-column-template;
 
   align-items: start;
+  column-gap: 24px;
   display: grid;
+  box-sizing: border-box;
+  max-inline-size: 1754px;
+  margin-inline: auto;
+  padding-block: 12px 40px;
+  padding-inline: 12px;
 
   &.isLoading,
   &.noSidebar {
@@ -73,8 +72,7 @@
     grid-area: video;
 
     .videoAreaMargin {
-      margin-block: 0 16px;
-      margin-inline: 0;
+      margin: 0;
     }
 
     .videoPlayer {
@@ -83,19 +81,31 @@
       margin-inline: auto;
       max-inline-size: calc(80vb * 1.78);
       position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #000;
+
+      &:fullscreen,
+      &.fullWindow {
+        border-radius: 0;
+      }
 
       .videoThumbnail {
+        display: block;
         inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
 
         &.videoThumbnailBorder {
-          box-shadow: 0 0 0 1px var(--accent-color-opacity3);
+          box-shadow: inset 0 0 0 1px var(--divider-color);
           box-sizing: border-box;
         }
       }
 
       .errorContainer {
         position: absolute;
-        inset: 30px;
+        inset: 24px;
         display: grid;
         place-content: center;
       }
@@ -104,15 +114,19 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 20px;
-        padding: 10px;
-        border-radius: 20px;
-        background-color: rgb(0 0 0 / 90%);
+        gap: 16px;
+        padding-block: 12px;
+        padding-inline: 16px;
+        border-radius: 12px;
+        background-color: rgb(0 0 0 / 85%);
         color: #fff;
+        font-size: 14px;
+        line-height: 20px;
       }
 
       .errorIcon {
-        font-size: 80px;
+        flex: none;
+        font-size: 40px;
       }
 
       .errorMessage {
@@ -121,15 +135,15 @@
 
       @media only screen and (width <= 680px) {
         .errorContainer {
-          inset: 10px;
+          inset: 8px;
         }
 
         .errorWrapper {
-          gap: 10px;
+          gap: 12px;
         }
 
         .errorIcon {
-          font-size: 60px;
+          font-size: 32px;
         }
       }
     }
@@ -137,41 +151,32 @@
 
   .watchVideo {
     grid-column: 1;
-    margin-block: 0 16px;
-    margin-inline: 0;
+    margin: 0;
   }
 
   .infoArea {
     grid-area: info;
     position: relative;
     z-index: 2;
+    padding-block-start: 12px;
+    min-inline-size: 0;
   }
 
   .sidebarArea {
     grid-area: sidebar;
-
-    @media only screen and (width >= 1051px) {
-      min-inline-size: 380px;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-inline-size: 0;
 
     @at-root .noSidebar#{&} {
       grid-area: auto;
     }
   }
 
-  .watchVideoPlaylist,
-  .watchVideoSidebar,
-  .theatrePlaylist {
-    margin-block: 0 16px;
-    margin-inline: 8px;
-  }
-
-  .watchVideoSidebar,
   .watchVideoPlaylist {
     block-size: 500px;
-  }
 
-  .watchVideoPlaylist {
     &.isCollapsed {
       block-size: auto;
     }
@@ -179,41 +184,39 @@
     :deep(.videoThumbnail) {
       margin-block: auto;
     }
-
-    @media (width <= 1050px) {
-      block-size: auto;
-      margin-inline: 0;
-    }
   }
 
-  .watchVideoRecommendations,
-  .theatreRecommendations {
-    margin-block: 0 16px;
-    margin-inline: 0;
-
-    @media only screen and (width >= 1051px) {
-      margin-block: 0 16px;
-      margin-inline: 8px;
-    }
-  }
-
-  @media only screen and (width <= 1350px) {
-    @include theatre-mode-template;
-  }
-
-  @media only screen and (width >= 1051px) {
+  @media only screen and (width >= 1016px) {
     &.useTheatreMode {
       @include theatre-mode-template;
+
+      .videoArea .videoPlayer {
+        border-radius: 0;
+      }
+
+      .sidebarArea {
+        padding-block-start: 12px;
+      }
     }
-  }
 
-  @media only screen and (width <= 1050px) {
-    @include single-column-template;
-  }
-
-  @media only screen and (width >= 1051px) {
     .infoArea {
       scroll-margin-block-start: 76px;
     }
+  }
+
+  @media only screen and (width < 1016px) {
+    @include single-column-template;
+
+    .sidebarArea {
+      padding-block-start: 24px;
+    }
+
+    .watchVideoPlaylist {
+      block-size: auto;
+    }
+  }
+
+  @media only screen and (width <= 680px) {
+    padding-inline: 0;
   }
 }

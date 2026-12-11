@@ -9,5 +9,67 @@
 
 .VideoRecommendationsTopBar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 4px;
+}
+
+.upNextTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.autoplayToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 4px;
+  padding-inline: 8px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--secondary-text-color);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.autoplayToggle:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+}
+
+.autoplayTrack {
+  position: relative;
+  inline-size: 36px;
+  block-size: 14px;
+  border-radius: 7px;
+  background-color: var(--chip-hover-bg);
+  transition: background-color 0.15s ease-out;
+}
+
+.autoplayTrack::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-start: -2px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background-color: var(--tertiary-text-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  transition: inset-inline-start 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+.autoplayTrack.on {
+  background-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+
+.autoplayTrack.on::after {
+  inset-inline-start: 18px;
+  background-color: var(--accent-color);
 }

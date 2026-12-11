@@ -13,10 +13,11 @@
         class="subscribeButton"
         :class="{
           hasProfileDropdownToggle: isProfileDropdownEnabled,
-          dropdownOpened: isProfileDropdownOpen
+          dropdownOpened: isProfileDropdownOpen,
+          subscribed: isActiveProfileSubscribed
         }"
-        background-color="var(--primary-color)"
-        text-color="var(--text-with-main-color)"
+        :background-color="buttonBackgroundColor"
+        :text-color="buttonTextColor"
         @click="handleSubscription(activeProfile)"
       />
       <FtPrompt
@@ -32,9 +33,12 @@
         :no-border="true"
         :title="isProfileDropdownOpen ? $t('Profile.Close Profile Dropdown') : $t('Profile.Open Profile Dropdown')"
         class="profileDropdownToggle"
-        :class="{ dropdownOpened: isProfileDropdownOpen}"
-        background-color="var(--primary-color)"
-        text-color="var(--text-with-main-color)"
+        :class="{
+          dropdownOpened: isProfileDropdownOpen,
+          subscribed: isActiveProfileSubscribed
+        }"
+        :background-color="buttonBackgroundColor"
+        :text-color="buttonTextColor"
         :aria-expanded="isProfileDropdownOpen"
         @click="toggleProfileDropdown"
       >
@@ -184,8 +188,14 @@ const hideChannelSubscriptions = computed(() => {
   return store.getters.getHideChannelSubscriptions
 })
 
+const isActiveProfileSubscribed = computed(() => isProfileSubscribed(activeProfile.value))
+
+const buttonBackgroundColor = computed(() => isActiveProfileSubscribed.value ? 'var(--chip-bg)' : 'var(--primary-text-color)')
+
+const buttonTextColor = computed(() => isActiveProfileSubscribed.value ? 'var(--primary-text-color)' : 'var(--bg-color)')
+
 const subscribedText = computed(() => {
-  let subscribedValue = (isProfileSubscribed(activeProfile.value) ? t('Channel.Unsubscribe') : t('Channel.Subscribe'))
+  let subscribedValue = (isActiveProfileSubscribed.value ? t('Channel.Unsubscribe') : t('Channel.Subscribe'))
   if (props.subscriptionCountText !== '' && !hideChannelSubscriptions.value) {
     subscribedValue += ' ' + props.subscriptionCountText
   }

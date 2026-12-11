@@ -56,6 +56,10 @@ $grid-mode-grab-bar-padding: 1em;
 .ft-list-item {
   padding: 6px;
 
+  @include is-recommendation {
+    padding: 0;
+  }
+
   &.watched {
     background-color: var(--bg-color);
 
@@ -297,6 +301,16 @@ $grid-mode-grab-bar-padding: 1em;
         line-height: 18px;
       }
 
+      @include is-recommendation {
+        > :first-child:has(+ .viewCount) {
+          display: block;
+        }
+
+        .viewCount .infoSeparator {
+          display: none;
+        }
+      }
+
       .channelName {
         text-decoration: none;
 
@@ -335,7 +349,7 @@ $grid-mode-grab-bar-padding: 1em;
 
     @include is-sidebar-item {
       .videoThumbnail {
-        margin-inline-end: 10px;
+        margin-inline-end: 8px;
       }
     }
 

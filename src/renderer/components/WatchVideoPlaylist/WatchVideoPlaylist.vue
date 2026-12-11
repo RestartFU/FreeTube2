@@ -1,6 +1,6 @@
 <template>
-  <FtCard
-    class="relative"
+  <div
+    class="relative watchPlaylistPanel"
     :class="{ isCollapsed }"
   >
     <FtLoader
@@ -8,144 +8,147 @@
     />
     <div
       v-else
+      class="playlistPanelContent"
     >
-      <div class="playlistHeader">
-        <h3
-          class="playlistTitle"
-          :title="playlistTitle"
+      <div class="playlistInfoBand">
+        <div class="playlistHeader">
+          <h3
+            class="playlistTitle"
+            :title="playlistTitle"
+          >
+            <RouterLink
+              class="playlistTitleLink"
+              dir="auto"
+              :to="playlistPageLinkTo"
+            >
+              {{ playlistTitle }}
+            </RouterLink>
+          </h3>
+          <button
+            class="playlistButton playlistCollapseButton"
+            :aria-label="isCollapsed ? t('Video.Expand Playlist') : t('Video.Collapse Playlist')"
+            :aria-expanded="!isCollapsed"
+            :title="isCollapsed ? t('Video.Expand Playlist') : t('Video.Collapse Playlist')"
+            @click="toggleCollapse"
+          >
+            <FontAwesomeIcon
+              class="playlistIcon"
+              :icon="['fas', isCollapsed ? 'angle-down' : 'angle-up']"
+            />
+          </button>
+        </div>
+        <template
+          v-if="!isCollapsed && channelName !== ''"
         >
           <RouterLink
-            class="playlistTitleLink"
+            v-if="channelId"
+            class="channelName"
             dir="auto"
-            :to="playlistPageLinkTo"
+            :to="`/channel/${channelId}`"
           >
-            {{ playlistTitle }}
+            {{ channelName }} -
           </RouterLink>
-        </h3>
-        <button
-          class="playlistButton playlistCollapseButton"
-          :aria-label="isCollapsed ? t('Video.Expand Playlist') : t('Video.Collapse Playlist')"
-          :aria-expanded="!isCollapsed"
-          :title="isCollapsed ? t('Video.Expand Playlist') : t('Video.Collapse Playlist')"
-          @click="toggleCollapse"
+          <bdi
+            v-else
+            class="channelName"
+          >
+            {{ channelName }} -
+          </bdi>
+        </template>
+        <span
+          class="playlistIndex"
+          :class="{ isCollapsed }"
         >
-          <FontAwesomeIcon
-            class="playlistIcon"
-            :icon="['fas', isCollapsed ? 'angle-down' : 'angle-up']"
-          />
-        </button>
-      </div>
-      <template
-        v-if="!isCollapsed && channelName !== ''"
-      >
-        <RouterLink
-          v-if="channelId"
-          class="channelName"
-          dir="auto"
-          :to="`/channel/${channelId}`"
-        >
-          {{ channelName }} -
-        </RouterLink>
-        <bdi
-          v-else
-          class="channelName"
-        >
-          {{ channelName }} -
-        </bdi>
-      </template>
-      <span
-        class="playlistIndex"
-        :class="{ isCollapsed }"
-      >
-        <label for="playlistProgressBar">
-          {{ currentVideoIndexOneBased }} / {{ playlistVideoCount }}
-        </label>
+          <label for="playlistProgressBar">
+            {{ currentVideoIndexOneBased }} / {{ playlistVideoCount }}
+          </label>
 
-        <!-- eslint-disable vuejs-accessibility/mouse-events-have-key-events, vuejs-accessibility/click-events-have-key-events -->
-        <div
-          v-if="!isCollapsed && !shuffleEnabled && !reversePlaylist"
-          class="playlistProgressBarContainer"
-          @mouseenter="showProgressBarPreview = true"
-          @mouseleave="showProgressBarPreview = false"
-          @mousemove="updateProgressBarPreview"
-        >
+          <!-- eslint-disable vuejs-accessibility/mouse-events-have-key-events, vuejs-accessibility/click-events-have-key-events -->
           <div
-            ref="playlistProgressBar"
-            class="playlistProgressBar"
-            :class="{ expanded: showProgressBarPreview }"
-            @click="handleProgressBarClick"
+            v-if="!isCollapsed && !shuffleEnabled && !reversePlaylist"
+            class="playlistProgressBarContainer"
+            @mouseenter="showProgressBarPreview = true"
+            @mouseleave="showProgressBarPreview = false"
+            @mousemove="updateProgressBarPreview"
           >
             <div
-              class="playlistProgressBarFill"
-              :style="{ width: (currentVideoIndexOneBased / playlistVideoCount) * 100 + '%' }"
-            />
-            <div
-              v-if="showProgressBarPreview"
-              class="progressBarPreview"
-              :style="{ left: previewPosition + '%', transform: `translateX(${ previewTransformXPercentage }%)` }"
+              ref="playlistProgressBar"
+              class="playlistProgressBar"
+              :class="{ expanded: showProgressBarPreview }"
+              @click="handleProgressBarClick"
             >
-              <div class="previewTooltip">
-                <img
-                  v-if="previewVideoThumbnail"
-                  :src="previewVideoThumbnail"
-                  alt=""
-                  class="previewThumbnail"
-                >
-                <div class="previewText">
-                  {{ previewVideoIndex }} / {{ playlistVideoCount }}
+              <div
+                class="playlistProgressBarFill"
+                :style="{ width: (currentVideoIndexOneBased / playlistVideoCount) * 100 + '%' }"
+              />
+              <div
+                v-if="showProgressBarPreview"
+                class="progressBarPreview"
+                :style="{ left: previewPosition + '%', transform: `translateX(${ previewTransformXPercentage }%)` }"
+              >
+                <div class="previewTooltip">
+                  <img
+                    v-if="previewVideoThumbnail"
+                    :src="previewVideoThumbnail"
+                    alt=""
+                    class="previewThumbnail"
+                  >
+                  <div class="previewText">
+                    {{ previewVideoIndex }} / {{ playlistVideoCount }}
+                  </div>
+                  <div
+                    class="previewVideoTitle"
+                    dir="auto"
+                  >{{ previewVideoTitle }}</div>
                 </div>
-                <div
-                  class="previewVideoTitle"
-                  dir="auto"
-                >{{ previewVideoTitle }}</div>
               </div>
             </div>
           </div>
+        </span>
+        <div
+          v-show="!isCollapsed"
+          class="playlistButtons"
+        >
+          <button
+            class="playlistButton"
+            :class="{ playlistButtonActive: loopEnabled }"
+            :aria-label="t('Video.Loop Playlist')"
+            :aria-pressed="loopEnabled"
+            :title="t('Video.Loop Playlist')"
+            @click="toggleLoop"
+          >
+            <FontAwesomeIcon
+              class="playlistIcon"
+              :icon="['fas', 'retweet']"
+            />
+          </button>
+          <button
+            class="playlistButton"
+            :class="{ playlistButtonActive: shuffleEnabled }"
+            :aria-label="t('Video.Shuffle Playlist')"
+            :aria-pressed="shuffleEnabled"
+            :title="t('Video.Shuffle Playlist')"
+            @click="toggleShuffle"
+          >
+            <FontAwesomeIcon
+              class="playlistIcon"
+              :icon="['fas', 'random']"
+            />
+          </button>
+          <button
+            class="playlistButton"
+            :class="{ playlistButtonActive: reversePlaylist }"
+            :aria-label="t('Video.Reverse Playlist')"
+            :aria-pressed="reversePlaylist"
+            :title="t('Video.Reverse Playlist')"
+            @click="toggleReversePlaylist"
+          >
+            <FontAwesomeIcon
+              class="playlistIcon"
+              :icon="['fas', 'exchange-alt']"
+            />
+          </button>
         </div>
-      </span>
-      <div
-        v-show="!isCollapsed"
-        class="playlistButtons"
-      >
-        <button
-          class="playlistButton"
-          :class="{ playlistButtonActive: loopEnabled }"
-          :aria-label="t('Video.Loop Playlist')"
-          :aria-pressed="loopEnabled"
-          :title="t('Video.Loop Playlist')"
-          @click="toggleLoop"
-        >
-          <FontAwesomeIcon
-            class="playlistIcon"
-            :icon="['fas', 'retweet']"
-          />
-        </button>
-        <button
-          class="playlistButton"
-          :class="{ playlistButtonActive: shuffleEnabled }"
-          :aria-label="t('Video.Shuffle Playlist')"
-          :aria-pressed="shuffleEnabled"
-          :title="t('Video.Shuffle Playlist')"
-          @click="toggleShuffle"
-        >
-          <FontAwesomeIcon
-            class="playlistIcon"
-            :icon="['fas', 'random']"
-          />
-        </button>
-        <button
-          class="playlistButton"
-          :class="{ playlistButtonActive: reversePlaylist }"
-          :aria-label="t('Video.Reverse Playlist')"
-          :aria-pressed="reversePlaylist"
-          :title="t('Video.Reverse Playlist')"
-          @click="toggleReversePlaylist"
-        >
-          <FontAwesomeIcon
-            class="playlistIcon"
-            :icon="['fas', 'exchange-alt']"
-          />
-        </button>
       </div>
       <div
         v-if="!isLoading"
@@ -168,6 +171,7 @@
           :playlist-loop="loopEnabled"
           :video-index="index"
           :is-current-video="currentVideoIndexZeroBased === index"
+          :class="{ currentPlaylistItem: currentVideoIndexZeroBased === index }"
           appearance="watchPlaylistItem"
           :initial-visible-state="index < (currentVideoIndexZeroBased + 4) && index > (currentVideoIndexZeroBased - 4)"
           @pause-player="pausePlayer"
@@ -179,7 +183,7 @@
         </p>
       </div>
     </div>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
@@ -189,7 +193,6 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import FtLoader from '../FtLoader/FtLoader.vue'
-import FtCard from '../ft-card/ft-card.vue'
 import FtListVideoNumbered from '../FtListVideoNumbered/FtListVideoNumbered.vue'
 
 import store from '../../store/index'

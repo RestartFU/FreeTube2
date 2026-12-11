@@ -1,3 +1,13 @@
+.liveChatPanel {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+  background-color: var(--bg-color);
+  font-size: 13px;
+  line-height: 20px;
+}
+
 .card.hasError {
   block-size: auto !important;
   padding: 16px;
@@ -23,16 +33,18 @@
 }
 
 .watchingCount {
-  font-weight: normal;
-  margin-inline-start: 5px;
-  font-size: 15px;
-  color: var(--tertiary-text-color);
+  margin-inline-start: 8px;
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .message {
-  font-size: 18px;
-  color: var(--tertiary-text-color);
-  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secondary-text-color);
+  padding-block: 0;
+  padding-inline: 16px;
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -46,7 +58,7 @@
 .errorIcon {
   inline-size: 100%;
   color: var(--tertiary-text-color);
-  font-size: 100px;
+  font-size: 48px;
 }
 
 .enableLiveChat {
@@ -57,8 +69,11 @@
 }
 
 .superChatComments {
+  box-sizing: border-box;
   inline-size: 100%;
   block-size: 50px;
+  padding-block: 8px;
+  padding-inline: 12px;
   overflow-inline: auto;
   white-space: nowrap;
 }
@@ -81,14 +96,15 @@
 }
 
 .channelThumbnail {
-  inline-size: 25px;
-  border-radius: 200px;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
 }
 
 .channelName {
-  color: var(--tertiary-text-color);
-  font-weight: bold;
-  padding-inline-end: 5px;
+  color: var(--secondary-text-color);
+  font-weight: 500;
+  padding-inline-end: 8px;
 }
 
 .superChat .channelThumbnail {
@@ -144,11 +160,14 @@
 }
 
 .comment {
+  box-sizing: border-box;
   inline-size: 100%;
-  padding-block: 5px 7px;
+  padding-block: 4px;
+  padding-inline: 16px;
   display: grid;
   grid-template-columns: min-content auto;
-  gap: 5px;
+  align-items: start;
+  gap: 12px;
 }
 
 .upperSuperChatMessage .channelThumbnail {
@@ -184,8 +203,9 @@
 }
 
 .chatContent {
-  margin-block: 5px 2px;
-  font-size: 12px;
+  margin-block: 2px;
+  font-size: 13px;
+  line-height: 20px;
   overflow-wrap: break-word;
 }
 
@@ -198,7 +218,9 @@
 }
 
 .owner {
-  margin-inline-end: 2px;
+  margin-inline-end: 4px;
+  padding-inline: 4px;
+  border-radius: 2px;
   background-color: var(--primary-color);
   color: var(--text-with-main-color);
 }
@@ -208,61 +230,57 @@
 }
 
 .scrollToBottom {
-  background-color: var(--accent-color);
-  inline-size: 35px;
-  block-size: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
   position: absolute;
-  inset-inline-start: 45%;
-  inset-block-end: 20px;
+  inset-inline-start: calc(50% - 18px);
+  inset-block-end: 16px;
   cursor: pointer;
-  border-radius: 200px;
-  text-align: center;
-  transition: background 0.2s ease-out;
+  border-radius: 50%;
+  background-color: var(--menu-bg);
+  box-shadow: 0 4px 32px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
+  transition: background-color 0.15s ease-out;
 }
 
 .scrollToBottom:hover,
-.scrollToBottom:focus {
-  background-color: var(--accent-color-light);
-  transition: background 0.2s ease-in;
+.scrollToBottom:focus-visible {
+  box-shadow: inset 0 0 0 100px var(--hover-overlay), 0 0 0 1px var(--divider-color);
 }
 
 .icon {
-  color: var(--text-with-accent-color);
-  font-size: 22px;
-  position: relative;
-  inset-block-start: 0.45rem;
+  color: var(--primary-text-color);
+  font-size: 18px;
 }
 
 .title {
   margin: 0;
-}
-
-.title,
-.popoutChatButton {
-  padding: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
 }
 
 .popoutChatButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 50%;
   border-style: none;
   background-color: transparent;
   line-height: 1em;
   color: var(--primary-text-color);
   cursor: pointer;
-  font-size: 20px;
-  transition: background 0.2s ease-out;
+  font-size: 18px;
+  transition: background-color 0.15s ease-out;
 }
 
-.popoutChatButton:hover {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
-  transition: background 0.2s ease-in;
-}
-
-.popoutChatButton:active {
-  background-color: var(--tertiary-text-color);
-  color: var(--side-nav-active-text-color);
-  transition: background 0.2s ease-in;
+.popoutChatButton:hover,
+.popoutChatButton:focus-visible {
+  background-color: var(--chip-hover-bg);
 }
 
 .popoutChatIcon {
@@ -272,6 +290,11 @@
 
 .titleContainer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-block: 1em;
+  min-block-size: 52px;
+  box-sizing: border-box;
+  padding-block: 4px;
+  padding-inline: 16px 8px;
+  border-block-end: 1px solid var(--divider-color);
 }

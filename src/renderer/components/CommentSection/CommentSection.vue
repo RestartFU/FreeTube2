@@ -1,12 +1,24 @@
 <template>
-  <FtCard
+  <div
     class="card"
   >
-    <h3
+    <div
       v-if="commentData.length > 0 && !isLoading && showComments"
-      class="commentsTitle"
+      class="commentsHeader"
     >
-      {{ $t("Comments.Comments") }}
+      <h3 class="commentsTitle">
+        {{ $t("Comments.Comments") }}
+      </h3>
+      <FtSelect
+        v-if="showSortBy"
+        class="commentSort"
+        :placeholder="$t('Global.Sort By')"
+        :value="currentSortValue"
+        :select-names="sortNames"
+        :select-values="sortValues"
+        :icon="['fas', 'arrow-down-short-wide']"
+        @change="handleSortChange"
+      />
       <span
         class="hideComments"
         role="button"
@@ -16,7 +28,7 @@
       >
         {{ $t("Comments.Hide Comments") }}
       </span>
-    </h3>
+    </div>
     <h4
       v-if="canPerformInitialCommentLoading"
       class="getCommentsTitle"
@@ -37,16 +49,6 @@
     >
       {{ $t("Comments.Click to View Comments") }}
     </h4>
-    <FtSelect
-      v-if="commentData.length > 0 && !isLoading && showComments && showSortBy"
-      class="commentSort"
-      :placeholder="$t('Global.Sort By')"
-      :value="currentSortValue"
-      :select-names="sortNames"
-      :select-values="sortValues"
-      :icon="['fas', 'arrow-down-short-wide']"
-      @change="handleSortChange"
-    />
     <div
       v-if="commentData.length > 0 && showComments"
     >
@@ -105,7 +107,7 @@
         Dummy element to be observed by Intersection Observer
       -->
     </div>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
@@ -113,7 +115,6 @@ import { computed, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
 
-import FtCard from '../ft-card/ft-card.vue'
 import FtComment from '../FtComment/FtComment.vue'
 import FtLoader from '../FtLoader/FtLoader.vue'
 import FtSelect from '../FtSelect/FtSelect.vue'

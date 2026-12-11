@@ -1,6 +1,6 @@
 <template>
-  <FtCard
-    class="card relative"
+  <div
+    class="card relative liveChatPanel"
     :class="{ hasError }"
   >
     <FtLoader
@@ -239,7 +239,7 @@
         />
       </div>
     </div>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
@@ -250,7 +250,6 @@ import { useI18n } from 'vue-i18n'
 import { YTNodes } from 'youtubei.js'
 
 import FtLoader from '../FtLoader/FtLoader.vue'
-import FtCard from '../ft-card/ft-card.vue'
 import FtButton from '../FtButton/FtButton.vue'
 import { vSaferHtml } from '../../directives/vSaferHtml.js'
 

@@ -1,88 +1,119 @@
 .videoChapters {
-  overflow-block: hidden;
+  margin-block-start: 12px;
 }
 
 .chaptersSummary {
-  margin-block: 10px 0;
+  display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-block: 6px;
+  padding-inline: 0 8px;
+  border-radius: 8px;
   cursor: pointer;
   list-style: none;
 }
 
+.chaptersSummary::-webkit-details-marker {
+  display: none;
+}
+
 .chaptersTitle {
-  margin-block: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
 }
 
 .currentChapter {
-  font-size: 15px;
-}
-
-.chaptersWrapper {
-  margin-block-start: 15px;
-  max-block-size: 250px;
-  overflow-block: scroll;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.chaptersWrapper.compact {
-  max-block-size: 200px;
+  overflow: hidden;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chaptersChevron {
-  vertical-align: middle;
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  color: var(--secondary-text-color);
+  transition: transform 0.15s ease-out;
 }
 
 .chaptersDetails[open] .chaptersChevron {
-  transform: translateX(4px) rotate(90deg);
+  transform: rotate(90deg);
 }
 
-.chaptersDetails[open]:dir(rtl) .chaptersChevron {
-  transform: translateX(-4px) rotate(90deg);
+.chaptersWrapper {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 8px;
+  padding-block-end: 8px;
+  overflow-inline: auto;
+  scrollbar-width: thin;
 }
 
 .chapter {
-  display: grid;
-  grid-template:
-    'thumbnail title' 2fr
-    'thumbnail timestamp' 2fr / auto 1fr;
-  column-gap: 10px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  inline-size: 268px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 15px;
+  transition: background-color 0.15s ease-out;
+}
+
+.chapter:hover {
+  background-color: var(--chip-bg);
+}
+
+.chapter.current {
+  border-color: transparent;
+  background-color: var(--chip-bg);
+}
+
+.chapter.current:hover {
+  background-color: var(--chip-hover-bg);
 }
 
 .chaptersWrapper.compact .chapter {
-  display: flex;
-  flex-direction: row;
+  inline-size: 200px;
 }
 
 .chapterThumbnail {
-  grid-area: thumbnail;
-  inline-size: 130px;
-  margin: 3px;
+  flex: none;
+  inline-size: 88px;
+  block-size: 50px;
+  border-radius: 6px;
+  object-fit: cover;
 }
 
-.chapter.current .chapterThumbnail {
-  border: solid 3px var(--accent-color);
-  margin: 0;
+.chapterText {
+  min-inline-size: 0;
 }
 
 .chapterTitle {
-  grid-area: title;
-  align-self: center;
+  display: -webkit-box;
   margin: 0;
-}
-
-.chapter.current .chapterTitle {
-  font-weight: bold;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .chapterTimestamp {
-  grid-area: timestamp;
-  place-self: flex-start start;
-  padding-block: 3px;
-  padding-inline: 4px;
-  border-radius: 5px;
-  background-color: var(--accent-color);
-  color: var(--text-with-accent-color);
+  color: var(--yt-link-color);
+  font-size: 12px;
+  line-height: 18px;
 }

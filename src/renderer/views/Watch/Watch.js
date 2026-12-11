@@ -136,6 +136,7 @@ export default defineComponent({
       channelThumbnail: '',
       channelId: '',
       channelSubscriptionCountText: '',
+      channelSubscriptionCount: null,
       videoPublished: 0,
       premiereDate: undefined,
       videoStoryboardSrc: '',
@@ -424,6 +425,7 @@ export default defineComponent({
       this.channelThumbnail = ''
       this.channelId = ''
       this.channelSubscriptionCountText = ''
+      this.channelSubscriptionCount = null
       this.videoPublished = 0
       this.premiereDate = undefined
       this.videoStoryboardSrc = ''
@@ -639,8 +641,10 @@ export default defineComponent({
 
         if (!isNaN(subCount)) {
           this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
+          this.channelSubscriptionCount = subCount
         } else {
           this.channelSubscriptionCountText = ''
+          this.channelSubscriptionCount = null
         }
 
         let chapters = []
@@ -990,8 +994,10 @@ export default defineComponent({
           const subCount = parseLocalSubscriberCount(result.subCountText)
           if (!isNaN(subCount)) {
             this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
+            this.channelSubscriptionCount = subCount
           } else {
             this.channelSubscriptionCountText = ''
+            this.channelSubscriptionCount = null
           }
 
           if (this.hideVideoLikesAndDislikes) {

@@ -249,7 +249,7 @@
   }
 }
 
-@media only screen and (width <=1350px) {
+@media only screen and (width < 1016px) {
   :deep(.theatre-button) {
     display: none;
   }

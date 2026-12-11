@@ -141,6 +141,7 @@
         :published="videoPublished"
         :premiere-date="premiereDate"
         :subscription-count-text="channelSubscriptionCountText"
+        :subscription-count="channelSubscriptionCount"
         :like-count="videoLikeCount"
         :dislike-count="videoDislikeCount"
         :view-count="videoViewCount"
@@ -162,22 +163,21 @@
         @pause-player="pausePlayer"
         @save-watched-progress="handleWatchProgressManualSave"
         @reload-player="onManualReloadRequested"
-      />
+      >
+        <watch-video-description
+          v-if="!hideVideoDescription"
+          :description="videoDescription"
+          :description-html="videoDescriptionHtml"
+          :license="license"
+          :content-disclosures="contentDisclosures"
+          @timestamp-event="changeTimestamp"
+        />
+      </watch-video-info>
       <watch-video-chapters
         v-if="!hideChapters && !isLoading && videoChapters.length > 0"
         :chapters="videoChapters"
         :current-chapter-index="videoCurrentChapterIndex"
         :kind="videoChaptersKind"
-        class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
-        @timestamp-event="changeTimestamp"
-      />
-      <watch-video-description
-        v-if="!isLoading && !hideVideoDescription"
-        :description="videoDescription"
-        :description-html="videoDescriptionHtml"
-        :license="license"
-        :content-disclosures="contentDisclosures"
         class="watchVideo"
         :class="{ theatreWatchVideo: useTheatreMode }"
         @timestamp-event="changeTimestamp"
@@ -221,6 +221,8 @@
       <watch-video-recommendations
         v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos"
         :data="recommendedVideos"
+        :show-autoplay-toggle="!watchingPlaylist"
+        :autoplay-enabled="autoplayEnabled"
         class="watchVideoSideBar watchVideoRecommendations"
         :class="{
           theatreRecommendations: useTheatreMode,
@@ -228,6 +230,7 @@
           watchVideoRecommendationsNoCard: !watchingPlaylist || !isLive
         }"
         @pause-player="pausePlayer"
+        @toggle-autoplay="toggleAutoplay"
       />
     </div>
   </div>

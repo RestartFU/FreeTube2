@@ -1,82 +1,79 @@
 .videoDescription {
-  position: relative;
   display: flex;
   flex-direction: column;
-  overflow-block: auto;
-  max-block-size: 20lh;
-}
-
-.description {
-  font-family: Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-size: 17px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.descriptionStatus {
-  margin: 0;
-  text-decoration: underline;
-  cursor: pointer;
-  color: var(--title-color);
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .videoDescription.short {
   cursor: pointer;
 }
 
-.videoDescription.short .descriptionStatus {
-  position: absolute;
-  inset-block-end: calc(1lh + 12px);
-  padding-block: 2px;
-  inset-inline-end: 16px;
-  padding-inline-start: 40px;
-  background: linear-gradient(270deg, var(--card-bg-color) 75%, transparent 100%);
-  text-decoration: none;
-}
-
-.videoDescription:not(.short) .descriptionStatus {
-  position: relative;
-  margin-block-start: 1em;
-}
-
-.videoDescription.short .descriptionStatus:dir(rtl) {
-  background: linear-gradient(270deg, transparent 0%, var(--card-bg-color) 25%);
+.description {
+  align-self: stretch;
+  margin-block: 4px 0;
+  margin-inline: 0;
+  font-family: Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .videoDescription.short .description {
-  max-block-size: 4lh;
+  max-block-size: 3lh;
   overflow: hidden;
 }
 
+.description :deep(a) {
+  color: var(--yt-link-color);
+  text-decoration: none;
+}
+
+.description :deep(a:hover) {
+  text-decoration: underline;
+}
+
+.descriptionStatus {
+  margin-block-start: 4px;
+  border-radius: 4px;
+  color: var(--primary-text-color);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.videoDescription:not(.short) .descriptionStatus {
+  margin-block-start: 20px;
+}
+
 .license {
-  margin-block: 1em;
+  margin-block-start: 20px;
 }
 
 .contentDisclosureSection {
-  margin-block-start: 1.5em;
+  margin-block-start: 24px;
 }
 
 .contentDisclosureTitle {
-  font-size: 20px;
-  font-weight: 600;
   margin-block-end: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
 }
 
 .contentDisclosureHeader {
-  font-weight: 600;
-  font-size: 15px;
   margin-block-end: 4px;
+  font-weight: 500;
 }
 
 .contentDisclosureBody,
 .contentDisclosureAttribution {
-  font-size: 15px;
-  line-height: 1.4;
-  opacity: 0.9;
+  color: var(--secondary-text-color);
 }
 
 .contentDisclosureAttribution {
-  margin-block-start: 6px;
+  margin-block-start: 4px;
 }
 
 .contentDisclosureItem + .contentDisclosureItem {

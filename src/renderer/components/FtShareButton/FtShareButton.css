@@ -8,8 +8,9 @@
 
 .header {
   color: var(--primary-text-color);
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
   margin-block: 4px 8px;
   margin-inline: 0;
   display: flex;
@@ -24,12 +25,12 @@
 }
 
 .action {
-  padding: 6px;
+  justify-content: flex-start;
   white-space: initial;
 }
 
 .divider {
-  background: var(--tertiary-text-color);
+  background: var(--divider-color);
   grid-row: span 3;
   margin-block: 0;
   margin-inline: 12px;

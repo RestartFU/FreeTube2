@@ -1,7 +1,8 @@
 <template>
-  <FtCard class="videoChapters">
+  <div class="videoChapters">
     <details
       class="chaptersDetails"
+      open
       @toggle="chaptersToggled"
     >
       <summary
@@ -28,6 +29,8 @@
         :class="{ compact }"
         @keydown.arrow-up.stop.prevent="navigateChapters('up')"
         @keydown.arrow-down.stop.prevent="navigateChapters('down')"
+        @keydown.arrow-left.stop.prevent="navigateChapters(isRtl() ? 'down' : 'up')"
+        @keydown.arrow-right.stop.prevent="navigateChapters(isRtl() ? 'up' : 'down')"
       >
         <div
           v-for="(chapter, index) in chapters"
@@ -50,27 +53,27 @@
             :src="chapter.thumbnail.url"
             :style="{ aspectRatio: chapter.thumbnail.width / chapter.thumbnail.height }"
           >
-          <div class="chapterTimestamp">
-            {{ chapter.timestamp }}
+          <div class="chapterText">
+            <p
+              class="chapterTitle"
+              dir="auto"
+            >
+              {{ chapter.title }}
+            </p>
+            <div class="chapterTimestamp">
+              {{ chapter.timestamp }}
+            </div>
           </div>
-          <p
-            class="chapterTitle"
-            dir="auto"
-          >
-            {{ chapter.title }}
-          </p>
         </div>
       </div>
     </details>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
-
-import FtCard from '../ft-card/ft-card.vue'
 
 const props = defineProps({
   chapters: {
@@ -90,6 +93,10 @@ const props = defineProps({
 const emit = defineEmits(['timestamp-event'])
 
 const chaptersWrapper = useTemplateRef('chaptersWrapper')
+
+function isRtl() {
+  return document.body.dir === 'rtl'
+}
 
 let chaptersVisible = false
 const currentIndex = ref(props.currentChapterIndex)
@@ -182,7 +189,9 @@ function scrollToCurrentChapter() {
   const currentItem = container ? Array.from(container.children)[currentIndex.value] : null
 
   if (currentItem != null) {
-    container.scrollTop = currentItem.offsetTop - container.offsetTop
+    const start = currentItem.offsetLeft - container.offsetLeft
+    const end = start + currentItem.offsetWidth - container.clientWidth
+    container.scrollLeft = isRtl() ? end : start
   }
 }
 </script>

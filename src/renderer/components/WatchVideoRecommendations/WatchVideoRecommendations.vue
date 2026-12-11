@@ -1,11 +1,26 @@
 <template>
-  <FtCard
+  <div
     class="relative watchVideoRecommendations"
   >
     <div class="VideoRecommendationsTopBar">
-      <h3>
+      <h3 class="upNextTitle">
         {{ $t("Up Next") }}
       </h3>
+      <button
+        v-if="showAutoplayToggle"
+        type="button"
+        role="switch"
+        class="autoplayToggle"
+        :aria-checked="autoplayEnabled"
+        @click="toggleAutoplay"
+      >
+        {{ $t("Video.Autoplay") }}
+        <span
+          class="autoplayTrack"
+          :class="{ on: autoplayEnabled }"
+          aria-hidden="true"
+        />
+      </button>
     </div>
     <FtListVideoLazy
       v-for="video in data"
@@ -16,25 +31,35 @@
       :use-channels-hidden-preference="true"
       @pause-player="pausePlayer"
     />
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
-
-import FtCard from '../ft-card/ft-card.vue'
 import FtListVideoLazy from '../FtListVideoLazy.vue'
 
 defineProps({
   data: {
     type: Array,
     required: true
+  },
+  showAutoplayToggle: {
+    type: Boolean,
+    default: false
+  },
+  autoplayEnabled: {
+    type: Boolean,
+    default: false
   }
 })
 
-const emit = defineEmits(['pause-player'])
+const emit = defineEmits(['pause-player', 'toggle-autoplay'])
 
 function pausePlayer() {
   emit('pause-player')
+}
+
+function toggleAutoplay() {
+  emit('toggle-autoplay')
 }
 </script>
 

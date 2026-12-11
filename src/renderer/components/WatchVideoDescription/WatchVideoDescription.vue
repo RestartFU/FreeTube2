@@ -1,18 +1,10 @@
 <template>
-  <FtCard
+  <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
+  <div
     v-if="shownDescription.length > 0 || showHowThisWasMade"
     :class="{ videoDescription: true, short: !showFullDescription }"
+    @click="expandDescriptionWithClick"
   >
-    <span
-      v-if="showControls && !showFullDescription"
-      class="descriptionStatus"
-      role="button"
-      tabindex="0"
-      @click="expandDescription"
-      @keydown.enter.space.prevent="expandDescription"
-    >
-      {{ $t("Description.Expand Description") }}
-    </span>
     <FtTimestampCatcher
       v-if="shownDescription.length > 0"
       ref="descriptionContainer"
@@ -20,8 +12,17 @@
       :input-html="processedShownDescription"
       :link-tab-index="linkTabIndex"
       @timestamp-event="onTimestamp"
-      @click="expandDescriptionWithClick"
     />
+    <span
+      v-if="showControls && !showFullDescription"
+      class="descriptionStatus"
+      role="button"
+      tabindex="0"
+      @click.stop="expandDescription"
+      @keydown.enter.space.prevent="expandDescription"
+    >
+      {{ $t("Description.Expand Description") }}
+    </span>
     <div
       v-if="showHowThisWasMade && showFullDescription"
       class="contentDisclosureSection"
@@ -62,12 +63,12 @@
       class="descriptionStatus"
       role="button"
       tabindex="0"
-      @click="collapseDescription"
+      @click.stop="collapseDescription"
       @keydown.enter.space.prevent="collapseDescription"
     >
       {{ $t("Description.Collapse Description") }}
     </span>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
@@ -75,7 +76,6 @@ import autolinker from 'autolinker'
 
 import { onMounted, ref, computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import FtCard from '../ft-card/ft-card.vue'
 import FtTimestampCatcher from '../FtTimestampCatcher.vue'
 
 const props = defineProps({
@@ -149,7 +149,7 @@ function onTimestamp(timestamp) {
  */
 function expandDescriptionWithClick(e) {
   // Ignore link clicks
-  if (e.target.tagName === 'A') { return }
+  if (e.target.closest('a') || showFullDescription.value) { return }
 
   expandDescription()
 }

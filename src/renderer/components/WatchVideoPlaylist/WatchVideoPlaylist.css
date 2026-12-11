@@ -1,3 +1,34 @@
+.watchPlaylistPanel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+  background-color: var(--bg-color);
+}
+
+.playlistPanelContent {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.playlistInfoBand {
+  flex: none;
+  padding-block: 12px 4px;
+  padding-inline: 16px 8px;
+  background-color: var(--chip-bg);
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.isCollapsed .playlistInfoBand {
+  padding-block-end: 12px;
+}
+
 .playlistTitle {
   text-overflow: ellipsis;
   overflow: hidden;
@@ -10,47 +41,52 @@
   color: inherit;
 }
 
+.playlistTitleLink {
+  color: var(--primary-text-color);
+}
+
 .channelName {
-  font-size: 15px;
-  position: relative;
-  inset-block-end: 0;
+  color: var(--primary-text-color);
+  font-weight: 500;
+}
+
+.channelName:hover,
+.playlistTitleLink:hover {
+  text-decoration: underline;
 }
 
 .playlistIndex {
-  position: relative;
-  inset-block-end: 0;
-  color: var(--tertiary-text-color);
+  color: var(--secondary-text-color);
 }
 
 .playlistIndex.isCollapsed {
   display: block;
-  margin-block-end: -6px;
 }
 
 .playlistProgressBarContainer {
-  margin-inline-start: 10px;
   position: relative;
-  padding-block: 8px;
+  padding-block: 8px 4px;
+  padding-inline-end: 8px;
 }
 
 .playlistProgressBar {
   cursor: pointer;
-  background-color: var(--secondary-text-color);
-  block-size: 6px;
-  border-radius: 3px;
+  background-color: var(--chip-hover-bg);
+  block-size: 4px;
+  border-radius: 2px;
   overflow: visible;
   position: relative;
-  transition: block-size 0.2s ease, margin-block 0.2s ease;
+  transition: block-size 0.15s ease-out, margin-block 0.15s ease-out;
 }
 
 .playlistProgressBar.expanded {
-  block-size: 12px;
-  margin-block: -3px;
+  block-size: 8px;
+  margin-block: -2px;
 }
 
 .playlistProgressBarFill {
   block-size: 100%;
-  background-color: var(--accent-color);
+  background-color: var(--primary-color);
   border-radius: inherit;
   transition: inline-size 0.2s ease;
 }
@@ -64,15 +100,14 @@
 }
 
 .previewTooltip {
-  background-color: var(--card-bg-color);
-  border: 1px solid var(--primary-border-color);
-  border-radius: 8px;
+  background-color: var(--menu-bg);
+  border-radius: 12px;
   padding-block: 8px;
   padding-inline: 12px;
   font-size: 12px;
   color: var(--primary-text-color);
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 50%);
+  box-shadow: 0 4px 32px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
   margin-block-end: 4px;
   display: grid;
   grid-template:
@@ -120,63 +155,59 @@
 }
 
 .playlistButtons {
-  margin-block: 8px;
+  display: flex;
+  gap: 4px;
+  margin-block: 4px 0;
+  margin-inline: -8px 0;
 }
 
 .playlistButton {
-  background-color: transparent;
-  font-size: 20px;
-  line-height: 1em;
-  padding: 10px;
-  margin-block-start: -25px;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  border-style: none;
-  color: var(--tertiary-text-color);
-  transition: background 0.2s ease-out;
-  stroke-width: 20;
-  stroke: var(--bg-color);
+  background-color: transparent;
+  color: var(--secondary-text-color);
+  font-size: 18px;
+  line-height: 1em;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
 }
 
 .playlistButton:hover {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
-  stroke-width: 20;
-  stroke: var(--side-nav-hover-color);
-  transition: background 0.2s ease-in;
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+}
+
+.playlistButton:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .playlistButtonActive {
-  color: var(--accent-color);
-  stroke-width: 10;
-  stroke: var(--accent-color);
+  color: var(--primary-text-color);
+  background-color: var(--chip-hover-bg);
 }
 
 .playlistButtonActive:hover {
-  background-color: var(--side-nav-hover-color);
-  color: var(--accent-color-hover);
-  stroke-width: 10;
-  stroke: var(--accent-color-hover);
-  transition: background 0.2s ease-in;
+  background-color: var(--chip-hover-bg);
 }
 
 .playlistHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-block-end: 4px;
-  padding-block-start: 8px;
+  gap: 8px;
 }
 
 .playlistHeader .playlistCollapseButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  inline-size: 32px;
-  block-size: 32px;
-  margin-block-start: 0;
+  inline-size: 36px;
+  block-size: 36px;
   font-size: 16px;
 }
 
@@ -184,6 +215,9 @@
   flex: 1;
   min-inline-size: 0;
   margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
 }
 
 .playlistIcon {
@@ -191,25 +225,48 @@
 }
 
 .playlistItemsWrapper {
+  flex: 1 1 360px;
+  min-block-size: 0;
+  padding-block: 8px;
   overflow-block: auto;
-  block-size: 360px;
+}
+
+.playlistItemsWrapper > p {
+  margin-block: 8px;
+  margin-inline: 16px;
+  color: var(--secondary-text-color);
+  font-size: 12px;
 }
 
 .playlistItem {
   display: grid;
   grid-template-columns: fit-content(50px) 1fr;
   align-items: center;
-  transition: background 0.2s ease-out;
+  padding-inline-end: 8px;
+  transition: background-color 0.15s ease-out;
 }
 
-.playlistItem:not(:last-child) {
-  margin-block-end: 8px;
+.playlistItem :deep(.videoIndexArea) {
+  min-inline-size: 24px;
+  margin: 0;
+  color: var(--secondary-text-color);
+  font-size: 12px;
+}
+
+.playlistItem :deep(.ft-list-item.watched) {
+  background-color: transparent;
 }
 
 .playlistItem:hover {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
-  transition: background 0.2s ease-in;
+  background-color: var(--chip-bg);
+}
+
+.playlistItem.currentPlaylistItem {
+  background-color: var(--chip-bg);
+}
+
+.playlistItem.currentPlaylistItem:hover {
+  background-color: var(--chip-hover-bg);
 }
 
 .videoInfo {

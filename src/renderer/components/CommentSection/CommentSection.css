@@ -1,54 +1,130 @@
 .card {
-  padding-block: 0;
-  padding-inline: 16px;
+  padding: 0;
 }
 
-.getCommentsTitle,
-.commentsTitle,
-.getMoreComments {
-  margin: 0;
-}
-
-.getCommentsTitle {
-  padding-block: 8px;
-  text-align: center;
-  text-decoration: underline;
-  cursor: pointer;
-  color: var(--title-color);
-}
-
-.noCommentMsg {
-  padding-block: 1em;
-  text-align: center;
+.commentsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-block: 24px;
 }
 
 .commentsTitle {
-  padding-block: 1em;
-  display: inline-block;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
 }
 
-.commentSort {
-  float: inline-end;
+.commentsHeader .commentSort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
 }
 
-@media only screen and (width <= 1000px) {
-  .commentSort {
-    float: none;
-    margin-block: 15px;
-  }
+.commentsHeader .commentSort :deep(.select-header) {
+  margin: 0;
+}
+
+.commentsHeader .commentSort :deep(.select-label) {
+  align-items: center;
+  color: var(--primary-text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.commentsHeader .commentSort :deep(.select-icon) {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.commentsHeader .commentSort :deep(.select-text) {
+  inline-size: auto;
+  block-size: 32px;
+  padding-inline: 12px 36px;
+  border-radius: 8px;
+  background-color: var(--chip-bg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+}
+
+.commentsHeader .commentSort :deep(.select-text:hover) {
+  background-color: var(--chip-hover-bg);
+}
+
+.commentsHeader .commentSort :deep(.select-text:focus-visible) {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+}
+
+.commentsHeader .commentSort :deep(.select-down-icon) {
+  inset-block-start: 50%;
+  inset-inline-end: 14px;
+  margin: 0;
+  transform: translateY(-70%);
+}
+
+.commentsHeader .commentSort :deep(.select-highlight),
+.commentsHeader .commentSort :deep(.select-bar) {
+  display: none;
 }
 
 .hideComments {
-  font-size: 13px;
-  text-decoration: underline;
+  margin-inline-start: auto;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: 16px;
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
   cursor: pointer;
-  color: var(--title-color);
+  transition: background-color 0.15s ease-out;
 }
 
+.hideComments:hover {
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+}
+
+.getCommentsTitle,
 .getMoreComments {
-  padding-block-end: 1em;
-  text-align: center;
-  text-decoration: underline;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  min-block-size: 36px;
+  box-sizing: border-box;
+  margin-block: 24px;
+  margin-inline: auto;
+  padding-block: 0;
+  padding-inline: 16px;
+  border-radius: 18px;
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   cursor: pointer;
-  color: var(--title-color);
+  transition: background-color 0.15s ease-out;
+}
+
+.getCommentsTitle:hover,
+.getMoreComments:hover {
+  background-color: var(--chip-hover-bg);
+}
+
+.noCommentMsg {
+  margin-block: 24px;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
 }

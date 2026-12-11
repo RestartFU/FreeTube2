@@ -2,7 +2,7 @@
   <FtIconButton
     ref="iconButton"
     :title="shareTitle"
-    theme="secondary"
+    theme="base"
     :size="size"
     :icon="['fas', 'share-alt']"
     :dropdown-modal-on-mobile="true"
@@ -34,6 +34,8 @@
       <div class="buttons">
         <FtButton
           class="action"
+          background-color="var(--chip-bg)"
+          text-color="var(--primary-text-color)"
           aria-describedby="youtubeShareImage"
           :icon="['fas', 'copy']"
           :label="t('Share.Copy Link')"
@@ -41,6 +43,8 @@
         />
         <FtButton
           class="action"
+          background-color="var(--chip-bg)"
+          text-color="var(--primary-text-color)"
           aria-describedby="youtubeShareImage"
           :icon="['fas', 'globe']"
           :label="t('Share.Open Link')"
@@ -51,16 +55,18 @@
         >
           <FtButton
             class="action"
+            background-color="var(--chip-bg)"
+            text-color="var(--primary-text-color)"
             aria-describedby="youtubeShareImage"
-            background-color="var(--accent-color-active)"
             :icon="['fas', 'copy']"
             :label="t('Share.Copy Embed')"
             @click="copyYoutubeEmbed"
           />
           <FtButton
             class="action"
+            background-color="var(--chip-bg)"
+            text-color="var(--primary-text-color)"
             aria-describedby="youtubeShareImage"
-            background-color="var(--accent-color-active)"
             :icon="['fas', 'globe']"
             :label="t('Share.Open Embed')"
             @click="openYoutubeEmbed"
@@ -82,6 +88,8 @@
           <FtButton
             aria-describedby="invidiousShare"
             class="action"
+            background-color="var(--chip-bg)"
+            text-color="var(--primary-text-color)"
             :icon="['fas', 'copy']"
             :label="t('Share.Copy Link')"
             @click="copyInvidious"
@@ -89,6 +97,8 @@
           <FtButton
             aria-describedby="invidiousShare"
             class="action"
+            background-color="var(--chip-bg)"
+            text-color="var(--primary-text-color)"
             :icon="['fas', 'globe']"
             :label="t('Share.Open Link')"
             @click="openInvidious"
@@ -99,7 +109,8 @@
             <FtButton
               aria-describedby="invidiousShare"
               class="action"
-              background-color="var(--accent-color-active)"
+              background-color="var(--chip-bg)"
+              text-color="var(--primary-text-color)"
               :icon="['fas', 'copy']"
               :label="t('Share.Copy Embed')"
               @click="copyInvidiousEmbed"
@@ -107,7 +118,8 @@
             <FtButton
               aria-describedby="invidiousShare"
               class="action"
-              background-color="var(--accent-color-active)"
+              background-color="var(--chip-bg)"
+              text-color="var(--primary-text-color)"
               :icon="['fas', 'globe']"
               :label="t('Share.Open Embed')"
               @click="openInvidiousEmbed"

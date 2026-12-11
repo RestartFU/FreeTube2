@@ -1,154 +1,174 @@
 <template>
-  <FtCard class="watchVideoInfo">
-    <div>
-      <h1
-        class="videoTitle"
-        dir="auto"
-      >
-        {{ title }}
-      </h1>
+  <div class="watchVideoInfo">
+    <h1
+      class="videoTitle"
+      dir="auto"
+    >
+      {{ title }}
+    </h1>
+    <div
+      v-if="isUnlisted || showAiBadge"
+      class="videoBadges"
+    >
       <div
-        v-if="isUnlisted || showAiBadge"
-        class="videoBadges"
+        v-if="isUnlisted"
+        class="unlistedBadge"
       >
-        <div
-          v-if="isUnlisted"
-          class="unlistedBadge"
-        >
-          {{ t('Video.Unlisted') }}
-        </div>
-        <div
-          v-if="showAiBadge"
-          class="aiBadge"
-          :title="t('Video.AI: Content was made with AI')"
-          :aria-label="t('Video.AI: Content was made with AI')"
-        >
-          <FontAwesomeIcon :icon="['fas', 'circle-info']" />
-          <span>{{ t('Video.AI') }}</span>
-        </div>
-      </div>
-    </div>
-    <div class="videoMetrics">
-      <div class="datePublishedAndViewCount">
-        {{ publishedString }} {{ dateString }}
-        <template
-          v-if="!hideVideoViews"
-        >
-          <span class="seperator">• </span><span class="videoViews">{{ parsedViewCount }}</span>
-        </template>
+        {{ t('Video.Unlisted') }}
       </div>
       <div
-        v-if="!hideVideoLikesAndDislikes"
-        class="likeBarContainer"
+        v-if="showAiBadge"
+        class="aiBadge"
+        :title="t('Video.AI: Content was made with AI')"
+        :aria-label="t('Video.AI: Content was made with AI')"
       >
-        <div
-          class="likeSection"
-        >
-          <span class="likeCount"><FontAwesomeIcon :icon="['fas', 'thumbs-up']" /> {{ parsedLikeCount }}</span>
-        </div>
+        <FontAwesomeIcon :icon="['fas', 'circle-info']" />
+        <span>{{ t('Video.AI') }}</span>
       </div>
     </div>
     <div class="videoButtons">
       <div
         class="profileRow"
       >
-        <div
+        <component
+          :is="enableChannelLinks ? 'RouterLink' : 'div'"
           v-if="!hideUploader"
+          :to="`/channel/${channelId}`"
+          class="channelThumbnailLink"
+          tabindex="-1"
+        >
+          <img
+            :src="channelThumbnail"
+            :class="enableChannelLinks ? '' : 'initialCursor'"
+            class="channelThumbnail"
+            alt=""
+          >
+        </component>
+        <div
+          v-if="!hideUploader || parsedSubscriptionCount"
+          class="channelInfo"
         >
           <component
-            :is="enableChannelLinks ? 'RouterLink' : 'div'"
-            :to="`/channel/${channelId}`"
-          >
-            <img
-              :src="channelThumbnail"
-              :class="enableChannelLinks ? '' : 'initialCursor'"
-              class="channelThumbnail"
-              alt=""
-            >
-          </component>
-        </div>
-        <div>
-          <div
+            :is="enableChannelLinks ? 'RouterLink' : 'span'"
             v-if="!hideUploader"
+            :to="`/channel/${channelId}`"
+            :class="enableChannelLinks ? '' : 'initialCursor'"
+            class="channelName"
+            dir="auto"
           >
-            <component
-              :is="enableChannelLinks ? 'RouterLink' : 'span'"
-              :to="`/channel/${channelId}`"
-              :class="enableChannelLinks ? '' : 'initialCursor'"
-              class="channelName"
-              dir="auto"
-            >
-              {{ channelName }}
-            </component>
-          </div>
-          <FtSubscribeButton
-            v-if="!hideUnsubscribeButton"
-            :channel-id="channelId"
-            :channel-name="channelName"
-            :channel-thumbnail="channelThumbnail"
-            :subscription-count-text="subscriptionCountText"
-          />
+            {{ channelName }}
+          </component>
+          <span
+            v-if="parsedSubscriptionCount"
+            class="subscriptionCount"
+          >
+            {{ parsedSubscriptionCount }}
+          </span>
         </div>
+        <FtSubscribeButton
+          v-if="!hideUnsubscribeButton"
+          class="subscribeButtonWrapper"
+          :channel-id="channelId"
+          :channel-name="channelName"
+          :channel-thumbnail="channelThumbnail"
+          subscription-count-text=""
+        />
       </div>
       <div class="videoOptions">
-        <span class="videoOptionsMobileRow">
-          <FtIconButton
-            v-if="showPlaylists && !isUpcoming"
-            :title="t('User Playlists.Add to Playlist')"
-            :icon="['fas', 'plus']"
-            theme="base"
-            @click="togglePlaylistPrompt"
-          />
-          <FtIconButton
-            v-if="isQuickBookmarkEnabled"
-            :title="quickBookmarkIconText"
-            :icon="isInQuickBookmarkPlaylist ? ['fas', 'check'] : ['fas', 'bookmark']"
-            class="quickBookmarkVideoIcon"
-            :class="{
-              bookmarked: isInQuickBookmarkPlaylist,
-            }"
-            :theme="quickBookmarkIconTheme"
-            @click="toggleQuickBookmarked"
-          />
-          <FtIconButton
-            v-if="canSaveWatchedProgress && watchedProgressSavingInSemiAutoMode"
-            :title="t('Video.Save Watched Progress')"
-            :icon="['fas', 'bars-progress']"
-            @click="saveWatchedProgressManually"
-          />
+        <span
+          v-if="parsedLikeCount !== null"
+          class="likeCount"
+        >
+          <svg
+            class="likeIcon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M7 10.5V20H4.5a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1z" />
+            <path d="m7 10.5 3.6-6.6a1.9 1.9 0 0 1 3.5 1.3L13.4 9h5.3a2 2 0 0 1 2 2.4l-1.3 6.9a2 2 0 0 1-2 1.7H7" />
+          </svg>
+          {{ parsedLikeCount }}
         </span>
-        <span class="videoOptionsMobileRow">
-          <FtIconButton
-            v-if="USING_ELECTRON && externalPlayer !== ''"
-            :title="t('Video.External Player.OpenInTemplate', { externalPlayer })"
-            :icon="['fas', 'external-link-alt']"
-            theme="secondary"
-            @click="handleExternalPlayer"
-          />
-          <FtIconButton
-            v-if="!isUpcoming"
-            :title="t('Change Format.Change Media Formats')"
-            theme="secondary"
-            :icon="['fas', 'file-video']"
-            :dropdown-options="formatTypeOptions"
-            @click="changeFormat"
-          />
-          <FtIconButton
-            :title="t('Video.Reload Page')"
-            :icon="['fas', 'rotate-right']"
-            theme="secondary"
-            @click="reloadPlayer"
-          />
-          <FtShareButton
-            v-if="!hideSharingActions"
-            :id="id"
-            :get-timestamp="getTimestamp"
-            :playlist-id="playlistId"
-          />
-        </span>
+        <FtIconButton
+          v-if="showPlaylists && !isUpcoming"
+          :title="t('User Playlists.Add to Playlist')"
+          :icon="['fas', 'plus']"
+          theme="base"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          @click="togglePlaylistPrompt"
+        />
+        <FtIconButton
+          v-if="isQuickBookmarkEnabled"
+          :title="quickBookmarkIconText"
+          :icon="isInQuickBookmarkPlaylist ? ['fas', 'check'] : ['fas', 'bookmark']"
+          class="quickBookmarkVideoIcon"
+          :class="{
+            bookmarked: isInQuickBookmarkPlaylist,
+          }"
+          :theme="quickBookmarkIconTheme"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          @click="toggleQuickBookmarked"
+        />
+        <FtIconButton
+          v-if="canSaveWatchedProgress && watchedProgressSavingInSemiAutoMode"
+          :title="t('Video.Save Watched Progress')"
+          :icon="['fas', 'bars-progress']"
+          theme="base"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          @click="saveWatchedProgressManually"
+        />
+        <FtIconButton
+          v-if="USING_ELECTRON && externalPlayer !== ''"
+          :title="t('Video.External Player.OpenInTemplate', { externalPlayer })"
+          :icon="['fas', 'external-link-alt']"
+          theme="base"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          @click="handleExternalPlayer"
+        />
+        <FtIconButton
+          v-if="!isUpcoming"
+          :title="t('Change Format.Change Media Formats')"
+          theme="base"
+          :icon="['fas', 'file-video']"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          dropdown-position-x="left"
+          :dropdown-options="formatTypeOptions"
+          @click="changeFormat"
+        />
+        <FtIconButton
+          :title="t('Video.Reload Page')"
+          :icon="['fas', 'rotate-right']"
+          theme="base"
+          :size="ACTION_ICON_SIZE"
+          :padding="ACTION_ICON_PADDING"
+          @click="reloadPlayer"
+        />
+        <FtShareButton
+          v-if="!hideSharingActions"
+          :id="id"
+          :get-timestamp="getTimestamp"
+          :playlist-id="playlistId"
+          :size="ACTION_ICON_SIZE"
+        />
       </div>
     </div>
-  </FtCard>
+    <div class="descriptionBox">
+      <div class="datePublishedAndViewCount">
+        <span
+          v-if="parsedViewCount"
+          class="videoViews"
+        >{{ parsedViewCount }}</span>
+        <span class="videoDate">{{ publishedString }} {{ dateString }}</span>
+      </div>
+      <slot />
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -156,7 +176,6 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import FtCard from '../ft-card/ft-card.vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
 import FtShareButton from '../FtShareButton/FtShareButton.vue'
 import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
@@ -201,6 +220,10 @@ const props = defineProps({
   subscriptionCountText: {
     type: String,
     required: true
+  },
+  subscriptionCount: {
+    type: Number,
+    default: null
   },
   likeCount: {
     type: Number,
@@ -270,6 +293,9 @@ const emit = defineEmits([
 
 const USING_ELECTRON = process.env.IS_ELECTRON
 
+const ACTION_ICON_SIZE = 18
+const ACTION_ICON_PADDING = 9
+
 const { locale, t } = useI18n()
 
 const showAiBadge = computed(() => {
@@ -286,6 +312,17 @@ const hideUnsubscribeButton = computed(() => store.getters.getHideUnsubscribeBut
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideUploader = computed(() => store.getters.getHideUploader)
+
+/** @type {import('vue').ComputedRef<boolean>} */
+const hideChannelSubscriptions = computed(() => store.getters.getHideChannelSubscriptions)
+
+const parsedSubscriptionCount = computed(() => {
+  if (hideChannelSubscriptions.value || props.subscriptionCountText === '') {
+    return null
+  }
+
+  return t('Global.Counts.Subscriber Count', { count: props.subscriptionCountText }, props.subscriptionCount ?? 2)
+})
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideVideoLikesAndDislikes = computed(() => store.getters.getHideVideoLikesAndDislikes)
