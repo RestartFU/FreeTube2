@@ -1,5 +1,5 @@
 <p align="center">
- <img alt="" src="/_icons/logoColor.svg" width=500 align="center">
+ <img alt="FreeTube" src="/_icons/logoColor.svg" width=128 align="center">
 </p>
 
 FreeTube is an open source desktop YouTube player built with privacy in mind.

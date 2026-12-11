@@ -12,7 +12,7 @@
   padding-inline: 16px 4px;
   border-radius: 24px;
   background-color: var(--menu-bg);
-  box-shadow: 0 4px 24px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
+  box-shadow: 0 4px 32px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
 }
 
 .floatingRefreshSection:not(:has(.lastRefreshTimestamp)) {

@@ -28,11 +28,11 @@ defineProps({
   },
   textColor: {
     type: String,
-    default: 'var(--text-with-accent-color)'
+    default: 'var(--primary-text-color)'
   },
   backgroundColor: {
     type: String,
-    default: 'var(--accent-color)'
+    default: 'var(--chip-bg)'
   },
   icon: {
     type: Array,
