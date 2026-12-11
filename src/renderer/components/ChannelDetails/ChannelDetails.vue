@@ -1,72 +1,79 @@
 <template>
-  <FtCard>
+  <div class="channelHeader">
     <div
+      v-if="bannerUrl"
       class="bannerContainer"
-      :class="{
-        default: !bannerUrl
-      }"
       :style="{ '--banner-url': `url('${bannerUrl}')` }"
     />
 
-    <div
-      class="infoContainer"
-    >
+    <div class="infoContainer">
       <div
         class="info"
         :class="{ infoHasError: hasErrorMessage }"
       >
-        <div
-          class="thumbnailContainer"
+        <img
+          v-if="thumbnailUrl"
+          class="thumbnail"
+          :src="thumbnailUrl"
+          alt=""
         >
-          <img
-            v-if="thumbnailUrl"
-            class="thumbnail"
-            :src="thumbnailUrl"
-            alt=""
+        <FontAwesomeIcon
+          v-else
+          class="thumbnail"
+          :icon="['fas', 'circle-user']"
+        />
+        <div class="lineContainer">
+          <h1
+            class="name"
+            dir="auto"
           >
-          <FontAwesomeIcon
-            v-else
-            class="thumbnail"
-            :icon="['fas', 'circle-user']"
-          />
-          <div
-            class="lineContainer"
+            {{ name }}
+          </h1>
+
+          <p
+            v-if="metaParts.length > 0"
+            class="meta"
           >
-            <h1
-              class="name"
+            <span
+              v-for="(part, index) in metaParts"
+              :key="index"
+              class="metaPart"
+              :class="{ handle: index === 0 && handle }"
               dir="auto"
-            >
-              {{ name }}
-            </h1>
+            >{{ part }}</span>
+          </p>
 
-            <p
-              v-if="subCount !== null && !hideChannelSubscriptions"
-              class="subCount"
-            >
-              {{ $t('Global.Counts.Subscriber Count', { count: formattedSubCount }, subCount) }}
-            </p>
+          <button
+            v-if="descriptionLine && !hasErrorMessage"
+            class="descriptionLine"
+            dir="auto"
+            @click="changeTab('about')"
+          >
+            {{ descriptionLine }}
+          </button>
+
+          <div class="infoActionsContainer">
+            <FtSubscribeButton
+              v-if="!hideUnsubscribeButton && (!hasErrorMessage || isSubscribed)"
+              class="subscribe"
+              :channel-id="id"
+              :channel-name="name"
+              :channel-thumbnail="thumbnailUrl"
+              @subscribed="subscribed"
+            />
+
+            <FtShareButton
+              v-if="!hideSharingActions && showShareMenu"
+              :id="id"
+              share-target-type="Channel"
+              class="shareIcon"
+              :size="18"
+            />
           </div>
-        </div>
-
-        <div class="infoActionsContainer">
-          <FtShareButton
-            v-if="!hideSharingActions && showShareMenu"
-            :id="id"
-            share-target-type="Channel"
-            class="shareIcon"
-          />
-
-          <FtSubscribeButton
-            v-if="!hideUnsubscribeButton && (!hasErrorMessage || isSubscribed)"
-            :channel-id="id"
-            :channel-name="name"
-            :channel-thumbnail="thumbnailUrl"
-            @subscribed="subscribed"
-          />
         </div>
       </div>
 
-      <FtFlexBox
+      <div
         v-if="!hasErrorMessage"
         class="infoTabs"
       >
@@ -252,35 +259,61 @@
           </div>
         </div>
 
-        <FtInput
+        <div
           v-if="showSearchBar"
-          ref="searchBar"
-          :placeholder="$t('Channel.Search Channel')"
-          :action-button-label="$t('Search Bar.Search')"
-          :value="query"
-          :show-clear-text-button="true"
-          class="channelSearch"
-          :maxlength="255"
-          @click="search"
-        />
-      </FtFlexBox>
+          class="searchArea"
+          :class="{ expanded: isSearchExpanded }"
+          @focusout="handleSearchFocusOut"
+        >
+          <FtInput
+            v-if="isSearchExpanded"
+            ref="searchBar"
+            :placeholder="$t('Channel.Search Channel')"
+            :action-button-label="$t('Search Bar.Search')"
+            :value="query"
+            :show-clear-text-button="true"
+            class="channelSearch"
+            :maxlength="255"
+            @input="searchInput = $event"
+            @click="search"
+          />
+          <button
+            v-else
+            class="searchToggle"
+            :aria-label="$t('Channel.Search Channel')"
+            :title="$t('Channel.Search Channel')"
+            @click="expandSearch"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
+              <path d="m20 20-4.2-4.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
-  </FtCard>
+  </div>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+
+import { useI18n } from 'vue-i18n'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import FtCard from '../ft-card/ft-card.vue'
-import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtShareButton from '../FtShareButton/FtShareButton.vue'
 import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
 import FtInput from '../FtInput/FtInput.vue'
 
 import store from '../../store/index'
 
-import { ctrlFHandler, formatSubscriberCount } from '../../helpers/utils'
+import { ctrlFHandler, formatNumber, formatSubscriberCount } from '../../helpers/utils'
+
+const { t } = useI18n()
 
 const props = defineProps({
   id: {
@@ -306,6 +339,18 @@ const props = defineProps({
   subCount: {
     type: Number,
     default: null
+  },
+  handle: {
+    type: String,
+    default: null
+  },
+  videoCount: {
+    type: Number,
+    default: null
+  },
+  description: {
+    type: String,
+    default: ''
   },
   showShareMenu: {
     type: Boolean,
@@ -357,6 +402,64 @@ const formattedSubCount = computed(() => {
   return formatSubscriberCount(props.subCount)
 })
 
+const metaParts = computed(() => {
+  const parts = []
+
+  if (props.handle) {
+    parts.push(props.handle)
+  }
+
+  if (props.subCount !== null && !hideChannelSubscriptions.value) {
+    parts.push(t('Global.Counts.Subscriber Count', { count: formattedSubCount.value }, props.subCount))
+  }
+
+  if (props.videoCount !== null) {
+    parts.push(t('Global.Counts.Video Count', { count: formatNumber(props.videoCount) }, props.videoCount))
+  }
+
+  return parts
+})
+
+const descriptionLine = computed(() => {
+  if (!props.description) {
+    return ''
+  }
+
+  const text = new DOMParser().parseFromString(props.description, 'text/html').body.textContent ?? ''
+
+  return text.split('\n').find(line => line.trim() !== '')?.trim() ?? ''
+})
+
+const searchBar = useTemplateRef('searchBar')
+const searchInput = ref(props.query)
+const isSearchOpen = ref(false)
+
+const isSearchExpanded = computed(() => {
+  return isSearchOpen.value || props.currentTab === 'search' || searchInput.value !== ''
+})
+
+watch(() => props.query, (query) => {
+  searchInput.value = query
+})
+
+function expandSearch() {
+  isSearchOpen.value = true
+  nextTick(() => searchBar.value?.focus())
+}
+
+/**
+ * @param {FocusEvent} event
+ */
+function handleSearchFocusOut(event) {
+  if (event.target.classList.contains('searchToggle')) {
+    return
+  }
+
+  if (!event.currentTarget.contains(event.relatedTarget)) {
+    isSearchOpen.value = false
+  }
+}
+
 function subscribed() {
   emit('subscribed')
 }
@@ -399,13 +502,19 @@ function search(query) {
   emit('search', query)
 }
 
-const searchBar = useTemplateRef('searchBar')
-
 /**
  * @param {KeyboardEvent} event
  */
 function keyboardShortcutHandler(event) {
-  ctrlFHandler(event, searchBar.value)
+  if (!props.showSearchBar || props.hasErrorMessage) {
+    return
+  }
+
+  if ((event.key === 'f' || event.key === 'F') && (process.platform === 'darwin' ? event.metaKey : event.ctrlKey)) {
+    isSearchOpen.value = true
+  }
+
+  ctrlFHandler(event, { focus: () => searchBar.value?.focus() })
 }
 
 onMounted(() => {

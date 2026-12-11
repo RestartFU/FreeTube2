@@ -12,6 +12,9 @@
       :has-error-message="!!errorMessage"
       :thumbnail-url="thumbnailUrl"
       :sub-count="subCount"
+      :handle="handle"
+      :video-count="headerVideoCount ?? (videoCount || null)"
+      :description="description"
       :show-share-menu="showShareMenu"
       :show-search-bar="showSearchBar"
       :is-subscribed="isSubscribed"
@@ -39,52 +42,34 @@
         :tags="tags"
         :related-channels="relatedChannels"
       />
-      <div class="select-container">
+      <div
+        v-if="sortChips || showViewAllButton"
+        class="sortRow"
+      >
+        <div
+          v-if="sortChips"
+          class="sortChips"
+          role="group"
+          :aria-label="t('Global.Sort By')"
+        >
+          <button
+            v-for="(name, index) in sortChips.names"
+            :key="sortChips.values[index]"
+            class="sortChip"
+            :class="{ selected: sortChips.value === sortChips.values[index] }"
+            :aria-pressed="sortChips.value === sortChips.values[index]"
+            @click="sortChips.update(sortChips.values[index])"
+          >
+            {{ name }}
+          </button>
+        </div>
         <FtButton
           v-if="showViewAllButton"
-          style="margin-top: 33px;"
-          :label="$t('Channel.View All')"
+          class="viewAllButton"
+          :label="t('Channel.View All')"
+          background-color="var(--chip-bg)"
+          text-color="var(--primary-text-color)"
           @click="router.push(currentTabViewAllRoute)"
-        />
-        <FtSelect
-          v-if="showVideoSortBy"
-          v-show="currentTab === 'videos' && (showFetchMoreButton || filteredVideos.length > 1)"
-          :value="videoSortBy"
-          :select-names="videoLiveShortSelectNames"
-          :select-values="videoLiveShortSelectValues"
-          :placeholder="$t('Global.Sort By')"
-          :icon="getIconForSortPreference(videoSortBy)"
-          @change="videoSortBy = $event"
-        />
-        <FtSelect
-          v-if="!hideChannelShorts && showShortSortBy"
-          v-show="currentTab === 'shorts' && (showFetchMoreButton || filteredShorts.length > 1)"
-          :value="shortSortBy"
-          :select-names="videoLiveShortSelectNames"
-          :select-values="videoLiveShortSelectValues"
-          :placeholder="$t('Global.Sort By')"
-          :icon="getIconForSortPreference(shortSortBy)"
-          @change="shortSortBy = $event"
-        />
-        <FtSelect
-          v-if="!hideLiveStreams && showLiveSortBy"
-          v-show="currentTab === 'live' && (showFetchMoreButton || filteredLive.length > 1)"
-          :value="liveSortBy"
-          :select-names="videoLiveShortSelectNames"
-          :select-values="videoLiveShortSelectValues"
-          :placeholder="$t('Global.Sort By')"
-          :icon="getIconForSortPreference(liveSortBy)"
-          @change="liveSortBy = $event"
-        />
-        <FtSelect
-          v-if="!hideChannelPlaylists && showPlaylistSortBy"
-          v-show="currentTab === 'playlists' && latestPlaylists.length > 0"
-          :value="playlistSortBy"
-          :select-names="playlistSelectNames"
-          :select-values="PLAYLIST_SELECT_VALUES"
-          :placeholder="$t('Global.Sort By')"
-          :icon="getIconForSortPreference(playlistSortBy)"
-          @change="playlistSortBy = $event"
         />
       </div>
       <FtLoader
@@ -119,6 +104,7 @@
         <FtElementList
           v-if="!hideChannelShorts && currentTab === 'shorts'"
           id="shortPanel"
+          class="shortsPanel"
           :data="filteredShorts"
           :use-channels-hidden-preference="false"
           role="tabpanel"
@@ -300,7 +286,6 @@ import FtCard from '../../components/ft-card/ft-card.vue'
 import FtElementList from '../../components/FtElementList/FtElementList.vue'
 import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
-import FtSelect from '../../components/FtSelect/FtSelect.vue'
 import FtButton from '../../components/FtButton/FtButton.vue'
 
 import store from '../../store/index'
@@ -310,7 +295,6 @@ import {
   extractNumberFromString,
   showToast,
   getChannelPlaylistId,
-  getIconForSortPreference,
   removeFromArrayIfExists
 } from '../../helpers/utils'
 import { isNullOrEmpty } from '../../helpers/strings'
@@ -374,6 +358,10 @@ const channelName = ref('')
 const bannerUrl = ref('')
 const thumbnailUrl = ref('')
 const subCount = ref(0)
+/** @type {import('vue').Ref<string | null>} */
+const handle = ref(null)
+/** @type {import('vue').Ref<number | null>} */
+const headerVideoCount = ref(null)
 const description = ref('')
 const tags = shallowRef([])
 const viewCount = ref(0)
@@ -564,6 +552,53 @@ const currentTabViewAllRoute = computed(() => {
   }
 })
 
+const sortChips = computed(() => {
+  switch (currentTab.value) {
+    case 'videos':
+      if (!showVideoSortBy.value || !(showFetchMoreButton.value || filteredVideos.value.length > 1)) {
+        return null
+      }
+      return {
+        value: videoSortBy.value,
+        names: videoLiveShortSelectNames.value,
+        values: videoLiveShortSelectValues.value,
+        update: (value) => { videoSortBy.value = value }
+      }
+    case 'shorts':
+      if (hideChannelShorts.value || !showShortSortBy.value || !(showFetchMoreButton.value || filteredShorts.value.length > 1)) {
+        return null
+      }
+      return {
+        value: shortSortBy.value,
+        names: videoLiveShortSelectNames.value,
+        values: videoLiveShortSelectValues.value,
+        update: (value) => { shortSortBy.value = value }
+      }
+    case 'live':
+      if (hideLiveStreams.value || !showLiveSortBy.value || !(showFetchMoreButton.value || filteredLive.value.length > 1)) {
+        return null
+      }
+      return {
+        value: liveSortBy.value,
+        names: videoLiveShortSelectNames.value,
+        values: videoLiveShortSelectValues.value,
+        update: (value) => { liveSortBy.value = value }
+      }
+    case 'playlists':
+      if (hideChannelPlaylists.value || !showPlaylistSortBy.value || latestPlaylists.value.length === 0) {
+        return null
+      }
+      return {
+        value: playlistSortBy.value,
+        names: playlistSelectNames.value,
+        values: PLAYLIST_SELECT_VALUES,
+        update: (value) => { playlistSortBy.value = value }
+      }
+    default:
+      return null
+  }
+})
+
 watch(route, () => {
   if (skipRouteChangeWatcherOnce) {
     skipRouteChangeWatcherOnce = false
@@ -711,9 +746,30 @@ async function ensureChannelInstance() {
   }
 }
 
+/**
+ * @param {import('youtubei.js').YT.Channel} channel
+ */
+function parseLocalPageHeaderMetadata(channel) {
+  const metadata = channel.header?.is(YTNodes.PageHeader) ? channel.header.content?.metadata : null
+  const parts = metadata?.metadata_rows
+    ?.flatMap(row => row.metadata_parts ?? [])
+    .map(part => part.text?.text)
+    .filter(text => typeof text === 'string') ?? []
+
+  const videoCountText = parts.find(text => /\bvideos?\b/.test(text))
+  const videoCount_ = videoCountText ? parseLocalSubscriberCount(videoCountText) : NaN
+
+  return {
+    handle: parts.find(text => text.startsWith('@')) ?? null,
+    videoCount: isNaN(videoCount_) ? null : videoCount_
+  }
+}
+
 async function getChannelLocal() {
   apiUsed = 'local'
   isLoading.value = true
+  handle.value = null
+  headerVideoCount.value = null
   const expectedId = id.value
 
   try {
@@ -749,6 +805,9 @@ async function getChannelLocal() {
     }
 
     const parsedHeader = parseLocalChannelHeader(channelInstance)
+    const headerMetadata = parseLocalPageHeaderMetadata(channelInstance)
+    handle.value = headerMetadata.handle
+    headerVideoCount.value = headerMetadata.videoCount
 
     const channelId = parsedHeader.id ?? id.value
     const subscriberText = parsedHeader.subscriberText ?? null
@@ -996,6 +1055,8 @@ function getChannelHomeLocal() {
 
 async function getChannelInfoInvidious() {
   isLoading.value = true
+  handle.value = null
+  headerVideoCount.value = null
   apiUsed = 'invidious'
   channelInstance = null
   channelAboutLinks.value = []

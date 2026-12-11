@@ -43,7 +43,6 @@
           :more-video-data-available="moreVideoDataAvailable"
           :search-video-mode-allowed="isUserPlaylistRequested && shownVideoCount > 1"
           :search-query-text="searchQueryTextRequested"
-          :theme="listType === 'list' ? 'base' : 'top-bar'"
           class="playlistInfo"
           @dragstart.prevent
           @enter-edit-mode="playlistInEditMode = true"
@@ -164,8 +163,8 @@
               <FtFlexBox>
                 <FtButton
                   :label="t('Subscriptions.Load More Videos')"
-                  background-color="var(--primary-color)"
-                  text-color="var(--text-with-main-color)"
+                  background-color="var(--chip-bg)"
+                  text-color="var(--primary-text-color)"
                   @click="getNextPage"
                 />
               </FtFlexBox>

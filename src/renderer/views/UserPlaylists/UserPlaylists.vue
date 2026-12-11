@@ -14,7 +14,8 @@
         <FtIconButton
           :title="$t('User Playlists.Create New Playlist')"
           :icon="['fas', 'plus']"
-          theme="secondary"
+          theme="base"
+          :size="16"
           class="newPlaylistButton"
           @click="createNewPlaylist"
         />
@@ -83,8 +84,8 @@
         <FtFlexBox>
           <FtButton
             label="Load More"
-            background-color="var(--primary-color)"
-            text-color="var(--text-with-main-color)"
+            background-color="var(--chip-bg)"
+            text-color="var(--primary-text-color)"
             @click="increaseLimit"
           />
         </FtFlexBox>

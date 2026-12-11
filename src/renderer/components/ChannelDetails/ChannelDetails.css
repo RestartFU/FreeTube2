@@ -1,190 +1,291 @@
 .bannerContainer {
-  background: center / cover no-repeat var(--banner-url, transparent);
-  block-size: 13vi;
-  min-block-size: 110px;
-  max-block-size: 32vb;
   inline-size: 100%;
-}
-
-.bannerContainer.default {
-  background-color: #000;
-  background-image: url('../../assets/img/defaultBanner.png');
-  background-repeat: repeat;
-  background-size: contain;
+  aspect-ratio: 6.2 / 1;
+  max-block-size: 210px;
+  border-radius: 16px;
+  background: center / cover no-repeat var(--banner-url, transparent);
+  background-color: var(--secondary-card-bg-color);
 }
 
 .infoContainer {
   position: relative;
-  background-color: var(--card-bg-color);
-  margin-block-start: 10px;
-  padding-block: 0;
-  padding-inline: 16px;
 }
 
 .info {
   display: flex;
-  flex-flow: row wrap;
-  inline-size: 100%;
-  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 16px;
 }
 
 .infoHasError {
-  padding-block-end: 10px;
+  padding-block-end: 24px;
 }
 
 .thumbnail {
-  inline-size: 100px;
-  block-size: 100px;
-  border-radius: 200px;
+  flex: none;
+  inline-size: 160px;
+  block-size: 160px;
+  border-radius: 50%;
   object-fit: cover;
-}
-
-.name {
-  font-weight: bold;
-  inline-size: 100%;
-  font-size: 25px;
-}
-
-.subCount {
   color: var(--tertiary-text-color);
-  inset-block-start: 50px;
-  inset-inline-start: 120px;
-}
-
-.infoActionsContainer {
-  display: flex;
-  gap: 30px;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.shareIcon {
-  align-self: center;
-}
-
-.channelSearch {
-  margin-block-start: 10px;
-  max-inline-size: 250px;
-  inline-size: 220px;
-  margin-inline-start: auto;
-  align-self: flex-end;
-  flex: 1 1 0%;
-}
-
-.infoTabs {
-  position: relative;
-  inline-size: 100%;
-  block-size: auto;
-  justify-content: unset;
-  gap: 32px;
-  padding-block: 0.3em;
-  padding-inline: 0;
-  flex-wrap: nowrap;
-}
-
-.tabs {
-  display: flex;
-  flex: 0 1 66%;
-  flex-wrap: wrap;
-}
-
-.tab {
-  padding: 15px;
-  font-size: 15px;
-  cursor: pointer;
-  align-self: flex-end;
-  text-align: center;
-  color: var(--tertiary-text-color);
-  border-block-end: 3px solid transparent;
-}
-
-.tab:focus-visible,
-.tab:hover:not(.selectedTab) {
-  font-weight: bold;
-  border-block-end: 3px solid var(--tertiary-text-color);
-}
-
-.selectedTab {
-  color: var(--primary-text-color);
-  border-block-end: 3px solid var(--primary-color);
-  font-weight: bold;
-  box-sizing: border-box;
-}
-
-.thumbnailContainer {
-  display: flex;
 }
 
 .lineContainer {
   display: flex;
-  justify-content: center;
+  flex: 1 1 0;
   flex-direction: column;
-  padding-inline-start: 1em;
+  align-items: flex-start;
+  min-inline-size: 0;
 }
 
-.name,
-.subCount {
+.name {
+  margin: 0;
+  max-inline-size: 100%;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: 8px 0;
+  margin-inline: 0;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.metaPart + .metaPart::before {
+  content: '•';
+  margin-inline: 4px;
+}
+
+.metaPart.handle {
+  color: var(--primary-text-color);
+  font-weight: 500;
+}
+
+.descriptionLine {
+  display: block;
+  max-inline-size: 100%;
+  margin-block-start: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--secondary-text-color);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.descriptionLine:hover {
+  color: var(--primary-text-color);
+}
+
+.descriptionLine:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.infoActionsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.infoActionsContainer:empty {
+  display: none;
+}
+
+.subscribe :deep(.buttonList) {
   margin: 0;
 }
 
-@media only screen and (width <=800px) {
-  .infoTabs {
-    block-size: auto;
-    flex-flow: column-reverse;
-    gap: 0;
+.shareIcon :deep(.iconButton) {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0 !important;
+  transition: background-color 0.15s ease-out;
+}
+
+.shareIcon :deep(.iconButton.secondary) {
+  background-color: var(--chip-bg);
+  color: var(--primary-text-color);
+}
+
+.shareIcon :deep(.iconButton.secondary:not(.disabled):hover),
+.shareIcon :deep(.iconButton.secondary:not(.disabled).pressed),
+.shareIcon :deep(.iconButton.secondary:not(.disabled):focus-visible) {
+  background-color: var(--chip-hover-bg);
+}
+
+.shareIcon :deep(.iconButton:focus-visible) {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+}
+
+.shareIcon :deep(.iconDropdown.left) {
+  inset-inline: 0 auto;
+}
+
+.infoTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-block-end: 1px solid var(--divider-color);
+}
+
+.tabs {
+  display: flex;
+  flex: 1 1 0;
+  gap: 24px;
+  min-inline-size: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: 48px;
+  border-block: 2px solid transparent;
+  color: var(--secondary-text-color);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.tab:hover:not(.selectedTab) {
+  color: var(--primary-text-color);
+  border-block-end-color: var(--secondary-text-color);
+}
+
+.selectedTab {
+  color: var(--primary-text-color);
+  border-block-end-color: var(--primary-text-color);
+}
+
+.searchArea {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.searchArea.expanded {
+  inline-size: 260px;
+}
+
+.searchToggle {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+}
+
+.searchToggle:hover {
+  background-color: var(--chip-bg);
+}
+
+.searchToggle:focus-visible {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
+}
+
+.searchToggle svg {
+  inline-size: 24px;
+  block-size: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.channelSearch {
+  inline-size: 100%;
+}
+
+.channelSearch :deep(.ft-input) {
+  margin-block-end: 0;
+  block-size: 36px;
+  font-size: 14px;
+}
+
+.channelSearch :deep(.clearInputTextButton) {
+  inset-block-start: 1px;
+}
+
+.channelSearch :deep(.inputAction) {
+  inset-block-start: -10px;
+}
+
+@media only screen and (width <= 1100px) {
+  .thumbnail {
+    inline-size: 120px;
+    block-size: 120px;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  .bannerContainer {
+    border-radius: 12px;
   }
 
-  .channelSearch {
+  .info {
+    gap: 16px;
+  }
+
+  .thumbnail {
+    inline-size: 72px;
+    block-size: 72px;
+    align-self: flex-start;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .searchArea.expanded {
     inline-size: 100%;
-    max-inline-size: none;
   }
 
-  .tabs {
-    flex: 1 1 0;
-  }
-
-  .tab {
-    flex: 1 1 0%;
-  }
-}
-
-@media only screen and (width <=680px) {
-  .info {
-    flex-direction: column;
-    margin-block: 20px 10px;
-  }
-
-  .infoActionsContainer {
-    flex-direction: row-reverse;
-    justify-content: left;
-    gap: 10px;
-    margin-block-start: 5px;
-  }
-}
-
-@media only screen and (width <=400px) {
-  .info {
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .infoActionsContainer {
-    justify-content: center;
-  }
-
-  .clineContainer {
-    padding-inline-start: 0;
-  }
-
-  .thumbnailContainer {
-    flex-direction: column;
-  }
-
-  .thumbnailContainer,
-  .infoActionsContainer {
+  .infoTabs:has(.searchArea.expanded) {
     flex-wrap: wrap;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
+    padding-block-end: 8px;
+  }
+
+  .infoTabs:has(.searchArea.expanded) .tabs {
+    flex-basis: 100%;
   }
 }

@@ -6,11 +6,18 @@
 }
 
 .headingText {
-  display: inline-block;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 12px;
+  margin-block: 8px 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
 }
 
 .newPlaylistButton {
-  margin-inline-start: 0.5em;
+  margin-inline-start: 8px;
   display: inline-block;
   vertical-align: middle;
 }
@@ -53,11 +60,13 @@
 }
 
 .message {
-  color: var(--tertiary-text-color);
+  color: var(--secondary-text-color);
 }
 
 .headingIcon {
-  color: var(--primary-color);
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--secondary-text-color);
 }
 
 @media only screen and (width <= 680px) {
