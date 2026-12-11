@@ -11,90 +11,83 @@
 
 .label {
   position: relative;
-  padding-inline-start: 2em;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding-inline-start: 32px;
+  color: var(--primary-text-color);
+  font-size: 14px;
+  line-height: 20px;
   user-select: none;
   cursor: pointer;
-  display: block;
-  margin-block-start: 10px;
 }
 
 .label::before,
 .label::after {
   border-radius: 50%;
-  box-sizing: content-box;
+  box-sizing: border-box;
   content: '';
   position: absolute;
   inset-block-start: 50%;
 }
 
 .label::before {
-  color: var(--primary-text-color);
   inset-inline-start: 0;
-  inline-size: 14px;
-  block-size: 14px;
-  margin-block-start: -9px;
-  border: 2px solid var(--primary-text-color);
-  text-align: center;
-  transition: all 0.4s ease;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: -10px;
+  border: 2px solid var(--secondary-text-color);
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
 .label::after {
-  background-color: var(--primary-text-color);
-  inset-inline-start: 4px;
+  background-color: var(--accent-color);
+  inset-inline-start: 5px;
   inline-size: 10px;
   block-size: 10px;
   margin-block-start: -5px;
   transform: scale(0);
-  transform-origin: 50%;
-  transition: transform 200ms ease-out;
+  transition: transform 0.15s ease-out;
 }
 
-.radio:focus + .label::before,
-.radio:hover + .label::before {
-  border: 2px solid var(--primary-color);
+.label:hover::before {
+  box-shadow: 0 0 0 8px var(--hover-overlay);
 }
 
-.radio:active + .label::before {
-  transition-duration: 0s;
-}
-
-.radio:disabled + .label::before {
-  border-color: #ccc;
+.radio:focus-visible + .label::before {
+  outline: 2px solid var(--primary-text-color);
+  outline-offset: 2px;
 }
 
 .radio:checked + .label::before {
-  animation: borderscale 300ms ease-in;
-}
-
-.radio:disabled:focus + .label::before,
-.radio:disabled:hover + .label::before {
-  background-color: inherit;
-}
-
-.radio:disabled:checked + .label::before {
-  background-color: #ccc;
-}
-
-.radio:focus + .label::after {
-  background-color: var(--primary-color);
+  border-color: var(--accent-color);
 }
 
 .radio:checked + .label::after {
   transform: scale(1);
 }
 
-@keyframes borderscale {
-  50% {
-    box-shadow: 0 0 0 2px var(--primary-text-color);
-  }
+.radio:disabled + .label {
+  color: var(--tertiary-text-color);
+  cursor: not-allowed;
+}
+
+.radio:disabled + .label::before {
+  border-color: var(--tertiary-text-color);
+  box-shadow: none;
+}
+
+.radio:disabled + .label::after {
+  background-color: var(--tertiary-text-color);
 }
 
 .radioTitle {
-  margin-block: 0;
-}
-
-@media only screen and (width <= 680px) {
-  .label {
-    margin-block-start: 3px;
-  }
+  margin-block: 0 8px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--divider-color);
+  color: var(--primary-text-color);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
 }

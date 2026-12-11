@@ -10,7 +10,7 @@
       >
         {{ selectedText }}
       </p>
-      <FtFlexBox>
+      <FtFlexBox class="channelList">
         <FtChannelBubble
           v-for="channel in subscriptions"
           :key="channel.id"
@@ -24,6 +24,7 @@
       </FtFlexBox>
       <FtFlexBox
         v-if="showUnsubscribeButton"
+        class="actions"
       >
         <FtButton
           :label="$t('Profile.Select All')"

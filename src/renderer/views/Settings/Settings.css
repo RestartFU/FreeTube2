@@ -1,33 +1,36 @@
 .settingsPage {
   display: flex;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 40px;
+  max-inline-size: 1320px;
+  padding-inline: 12px;
 }
 
 .settingsSections,
 .switchRow {
   overflow-inline: hidden;
-  max-inline-size: 90%;
+  max-inline-size: 1040px;
 }
 
 .switchRow {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   box-sizing: border-box;
   inline-size: 100%;
-  padding-block: 8px;
-  padding-inline: 16px;
-  margin-inline-end: auto;
+  min-block-size: 64px;
+  padding-block: 12px;
+  padding-inline: 0;
   align-items: center;
-  margin-block-end: 16px;
-  background-color: var(--card-bg-color);
-  box-shadow: 0 2px 1px 0 var(--primary-shadow-color);
+  background-color: var(--bg-color);
+  border-block-end: 1px solid var(--divider-color);
 }
 
 @media only screen and (width >= 1016px) {
   .switchRow {
     position: sticky;
     inset-block-start: 56px;
-    margin-block-start: -36px;
+    margin-block-start: -12px;
     z-index: 3;
   }
 
@@ -39,7 +42,7 @@
 .settingsSearchDesktop {
   flex: 1;
   min-inline-size: 140px;
-  max-inline-size: 320px;
+  max-inline-size: 360px;
 }
 
 .settingsSearchMobileCard {
@@ -48,6 +51,9 @@
   padding-block: 8px;
   margin-block: 0;
   margin-inline: 0;
+  background-color: var(--bg-color);
+  border-block-end: 1px solid var(--divider-color);
+  border-radius: 0;
 }
 
 .settingsSearchMobile {
@@ -73,9 +79,10 @@
 
 .settingsSearchResults {
   inline-size: 100%;
-  max-inline-size: 90%;
+  max-inline-size: 1040px;
   box-sizing: border-box;
   overflow-anchor: none;
+  padding-block: 16px;
 }
 
 .settingsSearchEmptyCard {
@@ -83,13 +90,15 @@
   inline-size: 100%;
   padding-block: 24px;
   margin: 0;
+  background-color: transparent;
 }
 
 .settingsSearchStatus {
-  margin-block: 0 12px;
-  margin-inline: 16px;
-  color: var(--tertiary-text-color);
+  margin-block: 0 16px;
+  margin-inline: 0;
+  color: var(--secondary-text-color);
   font-size: 14px;
+  line-height: 20px;
 }
 
 .settingsSearchStatusHidden {
@@ -107,22 +116,24 @@
 .settingsSearchResultsCard {
   box-sizing: border-box;
   inline-size: 100%;
-  padding-block: 12px 0;
-  padding-inline: 0;
+  padding: 0;
   margin: 0;
+  background-color: transparent;
 }
 
 .settingsSearchGroup + .settingsSearchGroup {
-  padding-block-start: 12px;
-  border-block-start: 1px solid var(--tertiary-text-color);
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--divider-color);
 }
 
 .settingsSearchGroup h2 {
   margin-block: 0 8px;
-  margin-inline: 16px;
-  color: var(--secondary-text-color);
+  margin-inline: 0;
+  color: var(--primary-text-color);
   font-size: 16px;
-  font-weight: 600;
+  line-height: 22px;
+  font-weight: 500;
 }
 
 .settingsSearchResult {
@@ -130,68 +141,61 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
-  inline-size: 100%;
-  padding-block: 12px;
-  padding-inline: 32px;
+  gap: 16px;
+  box-sizing: border-box;
+  inline-size: calc(100% + 24px);
+  min-block-size: 48px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  margin-inline: -12px;
   border: 0;
-  border-block-end: 1px solid var(--tertiary-text-color);
+  border-radius: 10px;
   background: transparent;
   color: var(--primary-text-color);
   font: inherit;
+  font-size: 14px;
+  line-height: 20px;
   text-align: start;
-  transition: background 0.2s ease-out;
+  transition: background-color 0.15s ease-out;
   cursor: pointer;
 }
 
 .settingsSearchResultText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .settingsSearchResultIcon {
-  color: var(--tertiary-text-color);
+  flex: 0 0 auto;
+  color: var(--secondary-text-color);
 }
 
 .settingsSearchResult:hover,
 .settingsSearchResult:focus-visible {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
-  outline: 2px solid var(--side-nav-hover-text-color);
+  background-color: var(--chip-bg);
+}
+
+.settingsSearchResult:focus-visible {
+  outline: 2px solid var(--primary-text-color);
   outline-offset: -2px;
-  transition: background 0.2s ease-in;
 }
 
 .settingsSearchResult:active {
-  background-color: var(--side-nav-active-color);
-  color: var(--side-nav-active-text-color);
-  transition: background 0.2s ease-in;
+  background-color: var(--chip-hover-bg);
 }
 
 .settingsSearchResult small {
   color: var(--secondary-text-color);
-}
-
-.settingsSearchResult:hover small,
-.settingsSearchResult:focus-visible small,
-.settingsSearchResult:active small {
-  color: inherit;
-}
-
-.settingsSearchResult:hover .settingsSearchResultIcon,
-.settingsSearchResult:focus-visible .settingsSearchResultIcon,
-.settingsSearchResult:active .settingsSearchResultIcon {
-  color: inherit;
-}
-
-.settingsSearchResult:last-child {
-  border-block-end: 0;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .settingsSearchEmpty {
   margin: 0;
-  color: var(--tertiary-text-color);
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  line-height: 20px;
   text-align: center;
 }
 
@@ -226,6 +230,7 @@
 
 .keyboardShortcutsButton {
   flex-shrink: 0;
+  margin-inline-start: auto;
 }
 
 .section {
@@ -233,22 +238,14 @@
   scroll-margin-block-start: 24vb;
 }
 
-@media only screen and (width >= 1015px) {
-  .section + .section {
-    padding-block-start: 20px;
-  }
+.section + .section {
+  border-block-start: 1px solid var(--divider-color);
+}
 
+@media only screen and (width >= 1015px) {
   .settingsSections:last-child {
     /* Add enough blank space to have the last setting section be active on the FtSettingsMenu when scrolled to */
     margin-block-end: calc(76vb - 150px);
-  }
-}
-
-@media only screen and (width <= 1200px) {
-  .settingsSections,
-  .switchRow,
-  .settingsSearchResults {
-    max-inline-size: 100%;
   }
 }
 
@@ -298,17 +295,28 @@
     display: flex;
     flex: 0 0 40px;
     inline-size: 40px;
-    block-size: 45px;
+    block-size: 40px;
     padding: 0;
     margin: 0;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
     background-color: transparent;
     color: inherit;
     cursor: pointer;
     border-style: none;
-    font-size: 30px;
+    font-size: 20px;
     line-height: 1em;
+    transition: background-color 0.15s ease-out;
+  }
+
+  .returnToMenuMobileButton:hover {
+    background-color: var(--chip-bg);
+  }
+
+  .returnToMenuMobileButton:focus-visible {
+    outline: 2px solid var(--primary-text-color);
+    outline-offset: 2px;
   }
 
   .returnToMenuMobileButtonHidden {
@@ -330,5 +338,4 @@
   .settingsSearchMobileCard {
     margin-block-start: -18px;
   }
-
 }

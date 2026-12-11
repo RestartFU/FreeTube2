@@ -1,5 +1,6 @@
 .selected-count {
-  text-align: center;
+  margin-block: 0 16px;
+  color: var(--secondary-text-color);
 }
 
 .searchInputsRow {
@@ -22,12 +23,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   align-items: center;
+  margin-block-end: 12px;
 }
 
 .tightOptions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, max-content));
-  column-gap: 16px;
+  column-gap: 24px;
   align-items: center;
 }
 
@@ -51,11 +53,16 @@
 }
 
 .playlists-container {
-  box-shadow: inset 0 0 5px rgb(0 0 0 / 50%);
-
   /* Use remaining height */
   flex-grow: 1;
-  overflow-block: scroll;
+  overflow-block: auto;
+  padding-block: 8px;
+  border-block: 1px solid var(--divider-color);
+}
+
+.playlists-container :deep(.ft-flex-box) {
+  justify-content: flex-start;
+  gap: 8px;
 }
 
 .playlist-selector-container:not(.disabled) {
@@ -65,4 +72,14 @@
 
 .playlist-selector-container.disabled {
   opacity: 0.5;
+}
+
+.actions-container :deep(.ft-flex-box) {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+
+.actions-container :deep(.btn) {
+  margin: 0;
 }

@@ -1,37 +1,59 @@
+.profileSettingsPage {
+  box-sizing: border-box;
+  max-inline-size: 1040px;
+  padding-inline: 24px;
+}
+
 h2 {
-  text-align: center;
+  margin-block: 0 16px;
+  color: var(--primary-text-color);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 .message {
-  color: var(--tertiary-text-color);
+  color: var(--secondary-text-color);
 }
 
 .profileList {
-  max-inline-size: 1000px;
-  margin-block: 0 10px;
-  margin-inline: auto;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-block: 0 8px;
 }
 
 .openedProfile {
-  background-color: var(--primary-text-color);
-  transition: background 0.2s ease-out;
-  color: var(--card-bg-color);
+  background-color: var(--chip-bg);
+  box-shadow: inset 0 0 0 2px var(--primary-text-color);
+  transition: background-color 0.15s ease-out;
 }
 
 .openedProfile:hover,
 .openedProfile:focus-visible {
-  background-color: var(--tertiary-text-color);
-  transition: background 0.2s ease-in;
+  background-color: var(--chip-hover-bg);
+}
+
+.profileActions {
+  justify-content: flex-start;
+}
+
+.profileActions :deep(.btn) {
+  margin: 0;
+}
+
+.profileList :deep(.bubblePadding) {
+  border-radius: 12px;
 }
 
 .card {
-  inline-size: 85%;
-  margin-block: 0 15px;
-  margin-inline: auto;
+  margin: 0;
+  padding-block: 12px 32px;
+  border-radius: 0;
+  background-color: transparent;
 }
 
 @media only screen and (width <= 680px) {
-  .card {
-    inline-size: 90%;
+  .profileSettingsPage {
+    padding-inline: 8px;
   }
 }

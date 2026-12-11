@@ -1,33 +1,27 @@
-
-
 .keyboardShortcutPrompt {
   max-inline-size: 80%;
 }
 
 .titleAndCloseButton {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-block: 20px;
-  margin-inline-start: 10px;
+  gap: 16px;
+  margin-block-end: 16px;
 }
 
 h2 {
-  font-size: 25px;
-}
-
-h3 {
+  margin: 0;
   font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
-h2,
 h3 {
-  margin-block: 0.25em;
-  inline-size: fit-content;
-  font-weight: bold;
-}
-
-.center {
-  text-align: center;
+  margin-block: 0 8px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
 }
 
 .primarySection {
@@ -38,46 +32,53 @@ h3 {
 .primarySection {
   display: flex;
   flex-flow: row wrap;
-  gap: 30px;
-  justify-content: space-evenly;
+  gap: 24px 40px;
+  justify-content: flex-start;
 }
 
 .secondarySection {
-  flex: 0 0 500px;
+  flex: 1 1 420px;
+  min-inline-size: 0;
 }
 
 .labelsAndShortcuts {
   display: table;
+  inline-size: 100%;
   table-layout: auto;
   border-collapse: collapse;
 }
 
 .labelAndShortcut {
   display: table-row;
-  font-size: 16px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .labelAndShortcut + .labelAndShortcut {
-  border-block-start: 1px solid var(--primary-shadow-color);
+  border-block-start: 1px solid var(--divider-color);
 }
 
 .label,
 .shortcut {
-  padding-block: 0.25em;
+  padding-block: 8px;
+  margin: 0;
 }
 
 .label {
   display: table-cell;
-  padding-inline-end: 2em;
-  inline-size: 300px;
-  min-inline-size: 300px;
+  padding-inline-end: 24px;
+  color: var(--primary-text-color);
 }
 
 .shortcut {
-  font-family: monospace;
   display: table-cell;
   vertical-align: middle;
+  color: var(--secondary-text-color);
+  font-family: monospace;
+  font-size: 13px;
+  text-align: end;
   text-transform: capitalize;
+  white-space: nowrap;
 }
 
 :deep(.promptCard) {
@@ -85,16 +86,7 @@ h3 {
 }
 
 @media only screen and (width <= 600px) {
-  .label {
-    min-inline-size: 200px;
-    inline-size: 200px;
-  }
-
   .secondarySection {
-    flex: 0;
-  }
-
-  .primarySection {
-    justify-content: flex-start;
+    flex-basis: 100%;
   }
 }

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="profileSettingsPage">
     <FtCard class="card">
       <h2>{{ $t("Profile.Profile Manager") }}</h2>
       <FtFlexBox
@@ -18,6 +18,7 @@
       </FtFlexBox>
       <FtFlexBox
         v-if="!isNewProfileOpen"
+        class="profileActions"
       >
         <FtButton
           :label="$t('Profile.Create New Profile')"

@@ -1,16 +1,35 @@
-h2,
-.selectedCount {
-  text-align: center;
-}
-
 .card {
-  inline-size: 85%;
-  margin-block: 0 15px;
-  margin-inline: auto;
+  margin: 0;
+  padding-block: 24px 32px;
+  border-radius: 0;
+  background-color: transparent;
+  border-block-start: 1px solid var(--divider-color);
 }
 
-@media only screen and (width <= 680px) {
-  .card {
-    inline-size: 90%;
-  }
+h2 {
+  margin-block: 0 16px;
+  color: var(--primary-text-color);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.actions {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+
+.actions :deep(.btn) {
+  margin: 0;
+}
+
+.selectedCount {
+  margin-block: 0 12px;
+  color: var(--secondary-text-color);
+}
+
+.channelList {
+  justify-content: flex-start;
+  gap: 8px;
 }

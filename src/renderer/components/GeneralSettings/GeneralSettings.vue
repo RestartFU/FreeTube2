@@ -495,5 +495,3 @@ function handleClearDefaultInstanceClick() {
   showToast(t('Default Invidious instance has been cleared'))
 }
 </script>
-
-<style scoped src="./GeneralSettings.css" />

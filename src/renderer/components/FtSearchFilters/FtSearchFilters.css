@@ -1,66 +1,81 @@
-.center {
-  margin-block-start: 10px;
-  text-align: center;
+.titleContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 16px;
+}
+
+.title {
+  margin: 0;
+  color: var(--primary-text-color);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
   user-select: none;
 }
 
-.searchRadio {
-  padding: 5px;
-}
-
-.radioFlexBox {
-  margin-block: 0;
-  margin-inline: auto;
-}
-
-.searchFilterCloseButtonContainer {
-  display: flex;
-  justify-content: center;
-}
-
-.titleContainer {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.5rem;
-  block-size: inherit;
-}
-
 .clearFilterButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
   border-radius: 50%;
   border-style: none;
   background-color: transparent;
   color: var(--primary-text-color);
   cursor: pointer;
-  font-size: 20px;
-  line-height: 1em;
-  padding: 10px;
-  transition: background 0.2s ease-out;
+  font-size: 18px;
+  transition: background-color 0.15s ease-out;
 
   &:hover {
-    background-color: var(--side-nav-hover-color);
-    color: var(--side-nav-hover-text-color);
-    transition: background 0.2s ease-in;
+    background-color: var(--chip-bg);
   }
 
   &:active {
-    background-color: var(--tertiary-text-color);
-    color: var(--side-nav-active-text-color);
-    transition: background 0.2s ease-in;
+    background-color: var(--chip-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-text-color);
+    outline-offset: 2px;
   }
 }
 
-.clearFilterIcon {
-  vertical-align: -0.25em;
+.radioFlexBox {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.searchRadio {
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.searchFilterCloseButtonContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 24px;
+}
+
+.searchFilterCloseButtonContainer :deep(.btn) {
+  margin: 0;
+}
+
+@media only screen and (width <= 1000px) {
+  .radioFlexBox {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media only screen and (width <= 680px) {
-  .searchRadio {
-    border-inline-end: 0;
-    padding-block-start: 0;
-  }
-
   .radioFlexBox {
-    flex-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 }

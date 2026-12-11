@@ -4,11 +4,11 @@
   inset-inline-start: 0;
   inline-size: 100%;
   block-size: 100%;
-  background-color: rgb(0 0 0 / 70%);
+  background-color: rgb(0 0 0 / 50%);
 
   /* Higher than components like playlist info */
   z-index: 201;
-  padding: 15px;
+  padding: 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -16,23 +16,31 @@
 }
 
 .promptCard {
-  overflow-block: scroll;
+  box-sizing: border-box;
   max-block-size: 95%;
+  margin-block: 0;
+  margin-inline: auto;
+  padding: 24px;
+  overflow-block: auto;
+  background-color: var(--menu-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px rgb(0 0 0 / 18%), 0 0 0 1px var(--divider-color);
+  color: var(--primary-text-color);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .promptCard.autosize {
-  box-sizing: border-box;
-  margin-block: 0;
-  margin-inline: auto;
-  max-inline-size: 95%;
+  max-inline-size: min(95%, 560px);
 }
 
 .promptCard:not(.autosize) {
-  inline-size: 95%;
-  margin: 0;
-  position: absolute;
-  inset-inline-start: 2.5%;
-  box-sizing: border-box;
+  inline-size: min(95%, 1200px);
+}
+
+.promptCard.confirm:not(.autosize),
+.promptCard.narrow {
+  inline-size: min(95%, 480px);
 }
 
 .promptCard.flex-column {
@@ -42,31 +50,46 @@
 }
 
 .promptCard.slim {
-  max-inline-size: 70%;
-  inset-inline-start: 15%;
-  padding-block: 10px;
+  inline-size: fit-content;
+  max-inline-size: min(95%, 960px);
 }
 
 .promptCard.readable-width {
-  max-inline-size: 50em;
-  margin-inline: auto;
-  inset-inline: 0;
-  padding-inline: 0;
+  inline-size: min(95%, 50em);
+  padding-inline: 8px;
 }
 
-.center {
-  text-align: center;
+.promptTitle {
+  margin-block: 0 16px;
+  color: var(--primary-text-color);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.extraLabel {
+  margin-block: 0 16px;
+  color: var(--secondary-text-color);
+  overflow-wrap: anywhere;
+}
+
+.extraLabel strong {
+  font-weight: 400;
+}
+
+.promptOptions {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 24px;
+}
+
+.promptOptions :deep(.btn) {
+  margin: 0;
 }
 
 @media only screen and (width <= 680px) {
-  .promptCard.slim {
-    padding-block: 5px;
-  }
-}
-
-@media only screen and (width <= 500px) {
-  .promptCard.slim {
-    max-inline-size: 80%;
-    inset-inline-start: 10%;
+  .promptCard {
+    padding: 16px;
   }
 }

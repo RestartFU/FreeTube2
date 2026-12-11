@@ -1,11 +1,22 @@
 .sponsorBlockCategory {
-  margin-block-start: 30px;
-  padding-block: 0;
-  padding-inline: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  inline-size: 240px;
+  margin-block-start: 16px;
+  padding: 0;
 }
 
 .sponsorTitle {
-  font-size: x-large;
+  color: var(--primary-text-color);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.sponsorBlockCategory :deep(.select) {
+  inline-size: 100%;
 }
 
 @media only screen and (width <= 680px) {

@@ -1,9 +1,10 @@
 <template>
   <FtPrompt
+    theme="narrow"
     :label="title"
     @click="hideCreatePlaylistPrompt"
   >
-    <FtFlexBox>
+    <FtFlexBox class="nameRow">
       <FtInput
         ref="playlistNameInput"
         :placeholder="$t('User Playlists.Playlist Name')"
@@ -16,17 +17,23 @@
         @click="createNewPlaylist"
       />
     </FtFlexBox>
-    <FtFlexBox v-if="playlistNameBlank">
+    <FtFlexBox
+      v-if="playlistNameBlank"
+      class="message"
+    >
       <p>
         {{ $t('User Playlists.SinglePlaylistView.Toast["Playlist name cannot be empty. Please input a name."]') }}
       </p>
     </FtFlexBox>
-    <FtFlexBox v-if="playlistWithNameExists">
+    <FtFlexBox
+      v-if="playlistWithNameExists"
+      class="message"
+    >
       <p>
         {{ $t('User Playlists.CreatePlaylistPrompt.Toast["There is already a playlist with this name. Please pick a different name."]') }}
       </p>
     </FtFlexBox>
-    <FtFlexBox>
+    <FtFlexBox class="actions">
       <FtButton
         :label="$t('User Playlists.CreatePlaylistPrompt.Create')"
         :disabled="playlistPersistenceDisabled"

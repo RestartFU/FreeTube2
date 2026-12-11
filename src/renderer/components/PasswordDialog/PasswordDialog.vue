@@ -2,7 +2,9 @@
   <FtCard
     class="card"
   >
-    <h3>{{ $t("Settings.Password Dialog.Enter Password To Unlock") }}</h3>
+    <h3 class="title">
+      {{ $t("Settings.Password Dialog.Enter Password To Unlock") }}
+    </h3>
 
     <FtInput
       ref="password"

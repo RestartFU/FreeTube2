@@ -1,24 +1,35 @@
 .ft-playlist-selector {
-  padding: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--primary-text-color);
+  transition: background-color 0.15s ease-out;
 
-  &:hover ,
+  &:hover,
   &.selected {
-    background-color: var(--bg-color);
+    background-color: var(--chip-bg);
+  }
 
-    .thumbnailImage {
-      opacity: 0.3;
-    }
+  &.selected .thumbnailImage {
+    opacity: 0.3;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-text-color);
+    outline-offset: 2px;
   }
 
   .thumbnail {
     position: relative;
+    overflow: hidden;
+    border-radius: 8px;
 
     .videoCountContainer {
       position: absolute;
       inset-inline-end: 0;
       inset-block: 0;
-      inline-size: 60px;
-      font-size: 20px;
+      inline-size: 40%;
+      font-size: 14px;
+      font-weight: 500;
 
       .background,
       .inner {
@@ -27,8 +38,7 @@
       }
 
       .background {
-        background-color: var(--bg-color);
-        opacity: 0.9;
+        background-color: rgb(0 0 0 / 60%);
       }
 
       .inner {
@@ -36,7 +46,8 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        color: var(--primary-text-color);
+        gap: 4px;
+        color: var(--overlay-text-color);
       }
     }
   }
@@ -46,13 +57,18 @@
     position: relative;
 
     .title {
-      font-size: 20px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
       text-decoration: none;
       overflow-wrap: break-word;
     }
 
     .videoPresenceCount {
       margin-block-start: 4px;
+      color: var(--secondary-text-color);
+      font-size: 12px;
+      line-height: 18px;
     }
   }
 
@@ -61,27 +77,27 @@
     flex-direction: column;
     inline-size: 245px;
     min-block-size: 230px;
-    padding-block-end: 20px;
+    box-sizing: border-box;
 
     .thumbnail {
       margin-block-end: 12px;
 
       .thumbnailImage {
+        display: block;
         inline-size: 100%;
         // Ensure placeholder image displayed at same aspect ratio as most other images
         aspect-ratio: 16/9;
+        object-fit: cover;
       }
-    }
-
-    .title {
-      font-size: 22px;
     }
   }
 }
 
 .selectedIcon {
   position: absolute;
-  inset-block-start: calc(50% - 25px);
-  inset-inline-start: calc(50% - 25px);
-  font-size: 50px;
+  inset-block-start: calc(50% - 20px);
+  inset-inline-start: calc(30% - 20px);
+  z-index: 1;
+  font-size: 40px;
+  color: var(--primary-text-color);
 }
