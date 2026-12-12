@@ -222,6 +222,7 @@
   max-width: initial !important;
   inset: 0;
   z-index: 1000;
+  -webkit-app-region: no-drag;
 }
 
 .fullWindow > .player {

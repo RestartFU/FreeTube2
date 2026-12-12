@@ -338,7 +338,7 @@ Quiet tonal pills. The weight of an action comes from its fill, not its size.
 - **Toggle:** a 36 by 14 track (7px radius) with a 20px knob. Off is chip-hover with a white knob. On is the accent at 50% with an accent knob.
 
 ### Navigation
-- **Top bar:** ground background with no divider on desktop. Holds the menu, the mark (26px font-size, 40px hover pill) and 36px back/forward arrows that go to 35% opacity when disabled.
+- **Top bar:** ground background with no divider on desktop. Holds the menu, the mark (26px font-size, 40px hover pill) and 36px back/forward arrows that go to 35% opacity when disabled. On Linux and Windows it is also the window's title bar: the empty areas drag the window, and 32px round minimize, maximize and close buttons sit at the end, above any prompt overlay. Close turns red on hover.
 - **Rail / guide:** 10px-radius rows. Hover uses raised and press uses pressed. The current route gets 500 weight and a 2.25 icon stroke, plus a raised fill in the guide. Groups are split by 1px dividers with a 12px block margin. Subscribed channels appear as 24px round avatars.
 - **Mobile:** a bottom tab bar, with labels under the icons.
 

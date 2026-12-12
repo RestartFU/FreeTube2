@@ -17,6 +17,10 @@
   block-size: 100%;
 }
 
+.app.hasWindowControls {
+  --window-controls-inline-size: 124px;
+}
+
 .routerView {
   flex: 1 1 0%;
   min-inline-size: 0;

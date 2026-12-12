@@ -944,6 +944,13 @@ function runApp() {
 
   const htmlFullscreenWindowIds = new Set()
 
+  /**
+   * @param {import('electron').BrowserWindow} window
+   */
+  function isWindowExpanded(window) {
+    return window.isMaximized() || window.isFullScreen()
+  }
+
   async function createWindow(
     {
       replaceMainWindow = true,
@@ -954,16 +961,16 @@ function runApp() {
     // Syncing new window background to theme choice.
     const windowBackground = await baseHandlers.settings._findOne('baseTheme').then((setting) => {
       if (!setting) {
-        return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+        return nativeTheme.shouldUseDarkColors ? '#0f0f0f' : '#ffffff'
       }
 
       // Determine window color to be shown (shown most prominently during initial app load)
       // Uses the --bg-color for each corresponding theme
       switch (setting.value) {
         case 'dark':
-          return '#212121'
+          return '#0f0f0f'
         case 'light':
-          return '#f1f1f1'
+          return '#ffffff'
         case 'black':
           return '#000000'
         case 'dracula':
@@ -1002,12 +1009,12 @@ function runApp() {
           return '#eff1f5'
         case 'system':
         default:
-          return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+          return nativeTheme.shouldUseDarkColors ? '#0f0f0f' : '#ffffff'
       }
     }).catch((error) => {
       console.error(error)
       // Default to nativeTheme settings if nothing is found.
-      return nativeTheme.shouldUseDarkColors ? '#212121' : '#f1f1f1'
+      return nativeTheme.shouldUseDarkColors ? '#0f0f0f' : '#ffffff'
     })
 
     let savedBounds, savedMaximized, savedFullScreen
@@ -1035,6 +1042,8 @@ function runApp() {
       icon: process.env.NODE_ENV === 'development'
         ? path.join(__dirname, '../../_icons/iconColor.png')
         : path.join(__dirname, '../_icons/iconColor.png'),
+      // macOS keeps its native title bar, everywhere else the top nav is the title bar
+      frame: process.platform === 'darwin',
       autoHideMenuBar: true,
       // useContentSize: true,
       webPreferences: {
@@ -1142,6 +1151,12 @@ function runApp() {
 
       newWindow.on('unmaximize', () => {
         if (trayOnMinimize) { delete trayMaximizedWindows[newWindow.id] }
+      })
+    }
+
+    for (const eventName of ['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) {
+      newWindow.on(eventName, () => {
+        newWindow.webContents.send(IpcChannels.WINDOW_EXPANDED_CHANGE, isWindowExpanded(newWindow))
       })
     }
 
@@ -1387,6 +1402,42 @@ function runApp() {
     if (isFreeTubeUrl(event.senderFrame.url)) {
       // we should switch to getPreferredSystemLanguages at some point and iterate through until we find a supported locale
       return app.getSystemLocale()
+    }
+  })
+
+  ipcMain.on(IpcChannels.MINIMIZE_WINDOW, (event) => {
+    if (isFreeTubeUrl(event.senderFrame.url)) {
+      BrowserWindow.fromWebContents(event.sender)?.minimize()
+    }
+  })
+
+  ipcMain.on(IpcChannels.TOGGLE_MAXIMIZE_WINDOW, (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+
+    if (!isFreeTubeUrl(event.senderFrame.url) || window === null) {
+      return
+    }
+
+    if (window.isFullScreen()) {
+      window.setFullScreen(false)
+    } else if (window.isMaximized()) {
+      window.unmaximize()
+    } else {
+      window.maximize()
+    }
+  })
+
+  ipcMain.on(IpcChannels.CLOSE_WINDOW, (event) => {
+    if (isFreeTubeUrl(event.senderFrame.url)) {
+      BrowserWindow.fromWebContents(event.sender)?.close()
+    }
+  })
+
+  ipcMain.on(IpcChannels.WINDOW_CONTROLS_READY, (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+
+    if (isFreeTubeUrl(event.senderFrame.url) && window !== null) {
+      event.reply(IpcChannels.WINDOW_EXPANDED_CHANGE, isWindowExpanded(window))
     }
   })
 

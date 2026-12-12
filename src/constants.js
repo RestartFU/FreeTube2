@@ -15,6 +15,12 @@ const IpcChannels = {
   SEARCH_INPUT_HANDLING_READY: 'search-input-handling-ready',
   UPDATE_SEARCH_INPUT_TEXT: 'update-search-input-text',
 
+  MINIMIZE_WINDOW: 'minimize-window',
+  TOGGLE_MAXIMIZE_WINDOW: 'toggle-maximize-window',
+  CLOSE_WINDOW: 'close-window',
+  WINDOW_CONTROLS_READY: 'window-controls-ready',
+  WINDOW_EXPANDED_CHANGE: 'window-expanded-change',
+
   OPEN_URL: 'open-url',
   CHANGE_VIEW: 'change-view',
 

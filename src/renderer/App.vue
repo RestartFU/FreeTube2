@@ -6,11 +6,15 @@
       hideOutlines: outlinesHidden,
       isLocaleRightToLeft: isLocaleRightToLeft,
       isSideNavOpen: isSideNavOpen,
-      hideLabelsSideBar: hideLabelsSideBar && !isSideNavOpen
+      hideLabelsSideBar: hideLabelsSideBar && !isSideNavOpen,
+      hasWindowControls: HAS_WINDOW_CONTROLS
     }"
   >
     <TopNav
       :inert="isAnyPromptOpen"
+    />
+    <WindowControls
+      v-if="HAS_WINDOW_CONTROLS"
     />
     <SideNav
       :inert="isAnyPromptOpen"
@@ -112,6 +116,7 @@ import { useRoute, useRouter } from 'vue-router'
 import FtFlexBox from './components/ft-flex-box/ft-flex-box.vue'
 import TopNav from './components/TopNav/TopNav.vue'
 import SideNav from './components/SideNav/SideNav.vue'
+import WindowControls from './components/WindowControls/WindowControls.vue'
 import FtNotificationBanner from './components/FtNotificationBanner/FtNotificationBanner.vue'
 import FtPrompt from './components/FtPrompt/FtPrompt.vue'
 import FtButton from './components/FtButton/FtButton.vue'
@@ -131,6 +136,8 @@ import { translateWindowTitle } from './helpers/strings'
 import { loadLocale } from './i18n/index'
 import { getLocalClip } from './helpers/api/local.js'
 import { getClipInvidious } from './helpers/api/invidious.js'
+
+const HAS_WINDOW_CONTROLS = process.env.IS_ELECTRON && process.platform !== 'darwin'
 
 const route = useRoute()
 const router = useRouter()

@@ -29,7 +29,7 @@
   display: inline;
   position: absolute;
   inset-block-start: 52px;
-  inset-inline-end: 16px;
+  inset-inline-end: calc(16px + var(--window-controls-inline-size, 0px));
   min-inline-size: 280px;
   block-size: auto;
   padding: 8px;

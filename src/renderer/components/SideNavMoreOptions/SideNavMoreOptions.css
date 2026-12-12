@@ -79,6 +79,27 @@
     transform: translateX(0.2em);
   }
 
+  .navOption.moreOptionNav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    block-size: 56px;
+    padding-block: 8px;
+  }
+
+  .moreOptionNav .navIcon {
+    inline-size: 24px;
+    block-size: 24px;
+    margin: 0;
+  }
+
+  .moreOptionNav .navLabel {
+    margin: 0;
+    font-size: 10px;
+  }
+
   .moreOption {
     display: block;
   }

@@ -10,6 +10,7 @@ ipcRenderer.on(IpcChannels.NATIVE_THEME_UPDATE, (_, shouldUseDarkColors) => {
 })
 
 let currentUpdateSearchInputTextListener
+let currentWindowExpandedChangeListener
 
 export default {
   /**
@@ -268,6 +269,38 @@ export default {
 
       ipcRenderer.on(IpcChannels.UPDATE_SEARCH_INPUT_TEXT, currentUpdateSearchInputTextListener)
       ipcRenderer.send(IpcChannels.SEARCH_INPUT_HANDLING_READY)
+    }
+  },
+
+  minimizeWindow: () => {
+    ipcRenderer.send(IpcChannels.MINIMIZE_WINDOW)
+  },
+
+  toggleMaximizeWindow: () => {
+    ipcRenderer.send(IpcChannels.TOGGLE_MAXIMIZE_WINDOW)
+  },
+
+  closeWindow: () => {
+    ipcRenderer.send(IpcChannels.CLOSE_WINDOW)
+  },
+
+  /**
+   * Pass `null` to clear the handler
+   * @param {((expanded: boolean) => void) | null} handler
+   */
+  handleWindowExpandedChange: (handler) => {
+    if (currentWindowExpandedChangeListener) {
+      ipcRenderer.off(IpcChannels.WINDOW_EXPANDED_CHANGE, currentWindowExpandedChangeListener)
+      currentWindowExpandedChangeListener = undefined
+    }
+
+    if (handler) {
+      currentWindowExpandedChangeListener = (_, expanded) => {
+        handler(expanded)
+      }
+
+      ipcRenderer.on(IpcChannels.WINDOW_EXPANDED_CHANGE, currentWindowExpandedChangeListener)
+      ipcRenderer.send(IpcChannels.WINDOW_CONTROLS_READY)
     }
   },
 
